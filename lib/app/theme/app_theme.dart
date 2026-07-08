@@ -1,47 +1,39 @@
 import 'package:flutter/material.dart';
 
-class AppTheme {
-  static const Color background = Color(0xFF070B14);
-  static const Color surface = Color(0xFF101827);
-  static const Color primary = Color(0xFF38BDF8);
-  static const Color textPrimary = Color(0xFFF8FAFC);
-  static const Color textSecondary = Color(0xFF94A3B8);
+import 'app_colors.dart';
+import 'app_radius.dart';
+import 'app_text_styles.dart';
 
-  static ThemeData get darkTheme {
+class AppTheme {
+  static ThemeData get dark {
     return ThemeData(
+      useMaterial3: true,
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: background,
-      colorScheme: const ColorScheme.dark(primary: primary, surface: surface),
-      fontFamily: 'Inter',
+      scaffoldBackgroundColor: AppColors.background,
+      colorScheme: const ColorScheme.dark(
+        primary: AppColors.primary,
+        surface: AppColors.surface,
+        error: AppColors.error,
+      ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: false,
       ),
       cardTheme: CardThemeData(
-        color: surface,
+        color: AppColors.surface,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          side: const BorderSide(color: AppColors.border),
+        ),
       ),
       textTheme: const TextTheme(
-        displayLarge: TextStyle(
-          fontSize: 56,
-          fontWeight: FontWeight.w800,
-          color: textPrimary,
-          height: 1.05,
-        ),
-        headlineMedium: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.w700,
-          color: textPrimary,
-        ),
-        titleLarge: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w700,
-          color: textPrimary,
-        ),
-        bodyLarge: TextStyle(fontSize: 18, color: textSecondary, height: 1.6),
-        bodyMedium: TextStyle(fontSize: 15, color: textSecondary, height: 1.5),
+        displayLarge: AppTextStyles.display,
+        headlineMedium: AppTextStyles.headline,
+        titleLarge: AppTextStyles.title,
+        bodyLarge: AppTextStyles.body,
+        bodyMedium: AppTextStyles.caption,
       ),
     );
   }

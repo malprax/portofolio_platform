@@ -1,203 +1,160 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/components/skill_chip.dart';
+import '../../../shared/layouts/portfolio_page.dart';
+import '../../../shared/widgets/app_button.dart';
+import '../../../shared/widgets/app_card.dart';
+import '../../../shared/widgets/section_title.dart';
+import '../../../theme/app_spacing.dart';
+
 class AboutView extends StatelessWidget {
   const AboutView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 700;
+    return PortfolioPage(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SectionTitle(
+            title: 'About Me',
+            subtitle:
+                'Software Developer, Robotics Researcher, and Lecturer focused on building practical software platforms and intelligent robotic systems.',
+          ),
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('About')),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 24 : 48,
-              vertical: 48,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "ABOUT ME",
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+          const SizedBox(height: AppSpacing.xxl),
 
-                const SizedBox(height: 12),
+          Text(
+            "Hi, I'm Aulia Sabril.",
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
 
-                Text(
-                  "Software Engineer • Robotics Researcher • Lecturer",
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
+          const SizedBox(height: AppSpacing.md),
 
-                const SizedBox(height: 40),
+          Text(
+            'I build scalable software platforms, interactive spatial systems, and intelligent robotic solutions. '
+            'My work combines software engineering, robotics research, and academic experience to create practical solutions for real-world problems.',
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
 
-                Text(
-                  "Hi, I'm Aulia Sabril.",
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
+          const SizedBox(height: AppSpacing.section),
 
-                const SizedBox(height: 20),
+          const SectionTitle(title: 'What I Do'),
 
-                Text(
-                  "I build scalable software platforms, interactive spatial systems, and intelligent robotic solutions.\n\n"
-                  "My work combines software engineering, robotics research, and academic experience to create practical solutions for real-world problems.",
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
+          const SizedBox(height: AppSpacing.lg),
 
-                const SizedBox(height: 60),
+          const Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.md,
+            children: [
+              SkillChip(label: 'Flutter Development'),
+              SkillChip(label: 'Cross Platform Apps'),
+              SkillChip(label: 'GetX Architecture'),
+              SkillChip(label: 'PocketBase Backend'),
+              SkillChip(label: 'Multi-Tenant SaaS'),
+              SkillChip(label: 'Interactive Spatial Platform'),
+              SkillChip(label: 'Robotics Research'),
+              SkillChip(label: 'Computer Vision'),
+              SkillChip(label: 'IoT & Embedded Systems'),
+              SkillChip(label: 'Research Publication'),
+            ],
+          ),
 
-                Text(
-                  "What I Do",
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
+          const SizedBox(height: AppSpacing.section),
 
-                const SizedBox(height: 24),
+          const SectionTitle(
+            title: 'Current Focus',
+            subtitle:
+                'The main platforms and research areas I am actively developing.',
+          ),
 
-                Wrap(
-                  spacing: 16,
-                  runSpacing: 16,
-                  children: const [
-                    SkillChip("Flutter Development"),
-                    SkillChip("Cross Platform Apps"),
-                    SkillChip("Multi-Tenant SaaS"),
-                    SkillChip("Interactive Spatial Platform"),
-                    SkillChip("PocketBase"),
-                    SkillChip("Robotics"),
-                    SkillChip("Computer Vision"),
-                    SkillChip("IoT"),
-                    SkillChip("Research"),
-                    SkillChip("System Architecture"),
-                  ],
-                ),
+          const SizedBox(height: AppSpacing.lg),
 
-                const SizedBox(height: 60),
+          const _FocusCard(
+            title: 'Kavela',
+            description:
+                'Interactive Spatial Platform for property plot finder, exhibition maps, tenant booking, seat management, and visual layout systems.',
+          ),
 
-                Text(
-                  "Current Focus",
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
+          const SizedBox(height: AppSpacing.md),
 
-                const SizedBox(height: 24),
+          const _FocusCard(
+            title: 'Haramain Platform',
+            description:
+                'White-label travel and Umrah management platform with package management, jamaah data, seat booking, itinerary, and operational dashboard.',
+          ),
 
-                const FocusCard(
-                  title: "Kavela",
-                  description:
-                      "Interactive Spatial Platform for property, exhibitions, booking systems and visual layout management.",
-                ),
+          const SizedBox(height: AppSpacing.md),
 
-                const SizedBox(height: 20),
+          const _FocusCard(
+            title: 'Swarm Drone Research',
+            description:
+                'Research on autonomous multi-agent drone systems for indoor search missions, simulation, and coordination analysis.',
+          ),
 
-                const FocusCard(
-                  title: "Haramain Platform",
-                  description:
-                      "White-label travel management platform for Umrah and travel agencies.",
-                ),
+          const SizedBox(height: AppSpacing.section),
 
-                const SizedBox(height: 20),
+          const SectionTitle(title: 'Philosophy'),
 
-                const FocusCard(
-                  title: "Swarm Drone Research",
-                  description:
-                      "Research on autonomous multi-agent drone systems for indoor search missions.",
-                ),
+          const SizedBox(height: AppSpacing.lg),
 
-                const SizedBox(height: 60),
-
-                Text(
-                  "Philosophy",
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-
-                const SizedBox(height: 20),
-
-                Container(
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.white.withOpacity(.05),
-                  ),
-                  child: const Text(
-                    "\"Build Once, Reuse Everywhere.\"",
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontStyle: FontStyle.italic,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 60),
-
-                Center(
-                  child: Wrap(
-                    spacing: 20,
-                    runSpacing: 20,
-                    children: [
-                      FilledButton(
-                        onPressed: () {},
-                        child: const Text("Download CV"),
-                      ),
-                      OutlinedButton(
-                        onPressed: () {},
-                        child: const Text("GitHub"),
-                      ),
-                      OutlinedButton(
-                        onPressed: () {},
-                        child: const Text("LinkedIn"),
-                      ),
-                      OutlinedButton(
-                        onPressed: () {},
-                        child: const Text("Email"),
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 80),
-              ],
+          AppCard(
+            child: Text(
+              '"Build once, reuse everywhere."',
+              style: Theme.of(
+                context,
+              ).textTheme.headlineMedium?.copyWith(fontStyle: FontStyle.italic),
             ),
           ),
-        ),
+
+          const SizedBox(height: AppSpacing.section),
+
+          Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.md,
+            children: [
+              AppButton(label: 'Download CV', onPressed: () {}),
+              AppButton(
+                label: 'GitHub',
+                variant: AppButtonVariant.secondary,
+                onPressed: () {},
+              ),
+              AppButton(
+                label: 'LinkedIn',
+                variant: AppButtonVariant.secondary,
+                onPressed: () {},
+              ),
+              AppButton(
+                label: 'Email',
+                variant: AppButtonVariant.secondary,
+                onPressed: () {},
+              ),
+            ],
+          ),
+
+          const SizedBox(height: AppSpacing.section),
+        ],
       ),
     );
   }
 }
 
-class SkillChip extends StatelessWidget {
-  final String text;
-
-  const SkillChip(this.text, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Chip(label: Text(text));
-  }
-}
-
-class FocusCard extends StatelessWidget {
+class _FocusCard extends StatelessWidget {
   final String title;
   final String description;
 
-  const FocusCard({super.key, required this.title, required this.description});
+  const _FocusCard({required this.title, required this.description});
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: Theme.of(context).textTheme.titleLarge),
-
-            const SizedBox(height: 12),
-
-            Text(description),
-          ],
-        ),
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: AppSpacing.sm),
+          Text(description, style: Theme.of(context).textTheme.bodyLarge),
+        ],
       ),
     );
   }

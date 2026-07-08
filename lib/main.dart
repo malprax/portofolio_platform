@@ -17,7 +17,7 @@ class PortfolioApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'Aulia Sabril Portfolio',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
+      theme: AppTheme.dark,
       initialRoute: AppRoutes.home,
       getPages: AppPages.pages,
     );

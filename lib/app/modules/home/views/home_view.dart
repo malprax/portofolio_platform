@@ -1,103 +1,110 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/helpers/responsive_helper.dart';
 import '../../../routes/app_routes.dart';
-import '../../../theme/app_theme.dart';
+import '../../../shared/layouts/portfolio_page.dart';
+import '../../../shared/widgets/app_button.dart';
+import '../../../shared/widgets/app_card.dart';
+import '../../../theme/app_spacing.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.sizeOf(context).width < 700;
+    final isMobile = ResponsiveHelper.isMobile(context);
 
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: isMobile ? 24 : 80,
-            vertical: 32,
+    return PortfolioPage(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: isMobile ? AppSpacing.xxl : AppSpacing.section),
+
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 920),
+            child: Text(
+              'Building Software Platforms & Intelligent Robotic Systems.',
+              style: Theme.of(
+                context,
+              ).textTheme.displayLarge?.copyWith(fontSize: isMobile ? 40 : 64),
+            ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+
+          const SizedBox(height: AppSpacing.lg),
+
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: Text(
+              'I am Aulia Sabril, a software developer, robotics researcher, and lecturer focused on Flutter platforms, interactive spatial systems, travel technology, and autonomous robotics research.',
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+          ),
+
+          const SizedBox(height: AppSpacing.xl),
+
+          Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.md,
             children: [
-              const _Navbar(),
-              const Spacer(),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 900),
-                child: Text(
-                  'Building Software Platforms & Intelligent Robotic Systems.',
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: isMobile ? 40 : 64,
-                  ),
-                ),
+              AppButton(
+                label: 'Explore Projects',
+                onPressed: () => Get.toNamed(AppRoutes.projects),
               ),
-              const SizedBox(height: 24),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
-                child: Text(
-                  'I am Aulia Sabril, a software developer, robotics researcher, and lecturer focused on Flutter platforms, interactive spatial systems, travel technology, and autonomous robotics research.',
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ),
-              const SizedBox(height: 36),
-              Wrap(
-                spacing: 16,
-                runSpacing: 16,
-                children: [
-                  ElevatedButton(
-                    onPressed: () => Get.toNamed(AppRoutes.projects),
-                    child: const Text('Explore Projects'),
-                  ),
-                  OutlinedButton(
-                    onPressed: () => Get.toNamed(AppRoutes.contact),
-                    child: const Text('Contact Me'),
-                  ),
-                ],
-              ),
-              const Spacer(),
-              Wrap(
-                spacing: 16,
-                runSpacing: 16,
-                children: const [
-                  _StatCard(label: 'Years Experience', value: '10+'),
-                  _StatCard(label: 'Software Projects', value: '20+'),
-                  _StatCard(label: 'Research Focus', value: 'Robotics'),
-                ],
+              AppButton(
+                label: 'Contact Me',
+                variant: AppButtonVariant.secondary,
+                onPressed: () => Get.toNamed(AppRoutes.contact),
               ),
             ],
           ),
-        ),
+
+          const SizedBox(height: AppSpacing.section),
+
+          Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.md,
+            children: const [
+              _StatCard(label: 'Years Experience', value: '10+'),
+              _StatCard(label: 'Software Projects', value: '20+'),
+              _StatCard(label: 'Research Focus', value: 'Robotics'),
+            ],
+          ),
+
+          const SizedBox(height: AppSpacing.section),
+
+          Text(
+            'Featured Platforms',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+
+          const SizedBox(height: AppSpacing.lg),
+
+          const Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.md,
+            children: [
+              _FeaturedCard(
+                title: 'Kavela',
+                description:
+                    'Interactive Spatial Platform for property, layout, tenant, and booking systems.',
+              ),
+              _FeaturedCard(
+                title: 'Haramain Platform',
+                description:
+                    'White-label travel and Umrah management platform for travel agencies.',
+              ),
+              _FeaturedCard(
+                title: 'Swarm Drone Research',
+                description:
+                    'Multi-agent robotics research for indoor search and intelligent coordination.',
+              ),
+            ],
+          ),
+
+          const SizedBox(height: AppSpacing.section),
+        ],
       ),
-    );
-  }
-}
-
-class _Navbar extends StatelessWidget {
-  const _Navbar();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        const Text(
-          'AULIA SABRIL',
-          style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1.2),
-        ),
-        const Spacer(),
-        TextButton(
-          onPressed: () => Get.toNamed(AppRoutes.projects),
-          child: const Text('Projects'),
-        ),
-        TextButton(
-          onPressed: () => Get.toNamed(AppRoutes.about),
-          child: const Text('About'),
-        ),
-        TextButton(
-          onPressed: () => Get.toNamed(AppRoutes.contact),
-          child: const Text('Contact'),
-        ),
-      ],
     );
   }
 }
@@ -110,21 +117,42 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: 220,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppTheme.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white10),
+      child: AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(value, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: AppSpacing.sm),
+            Text(label, style: Theme.of(context).textTheme.bodyMedium),
+          ],
+        ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(value, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 8),
-          Text(label, style: Theme.of(context).textTheme.bodyMedium),
-        ],
+    );
+  }
+}
+
+class _FeaturedCard extends StatelessWidget {
+  final String title;
+  final String description;
+
+  const _FeaturedCard({required this.title, required this.description});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 360,
+      child: AppCard(
+        onTap: () => Get.toNamed(AppRoutes.projects),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: AppSpacing.sm),
+            Text(description, style: Theme.of(context).textTheme.bodyLarge),
+          ],
+        ),
       ),
     );
   }
