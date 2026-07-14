@@ -1,0 +1,74 @@
+{
+  "id": "2",
+  "slug": "haramain-platform",
+  "title": "Haramain Platform",
+  "subtitle": "Travel & Umrah Management SaaS",
+  "shortDescription": "White-label Umrah travel platform with package, jamaah, itinerary, and visual seat management.",
+  "description": "Haramain Platform is a white-label travel and Umrah management solution designed to help travel agencies manage packages, pilgrims, booking seats, itineraries, documents, groups, and daily operations from a unified platform.",
+  "category": "Travel SaaS",
+  "status": "MVP",
+  "year": 2026,
+  "thumbnail": "",
+  "gallery": [],
+  "technologies": [
+    "Flutter",
+    "GetX",
+    "PocketBase",
+    "Realtime",
+    "REST API"
+  ],
+  "platforms": [
+    "Web",
+    "Android",
+    "iOS"
+  ],
+  "features": [
+    "Travel package management",
+    "Jamaah data management",
+    "Visual seat booking",
+    "Booking conflict prevention",
+    "Itinerary management",
+    "Document checklist",
+    "Group and room assignment",
+    "White-label architecture"
+  ],
+  "problem": "Many Umrah travel agencies still manage packages, pilgrim records, seats, documents, and itineraries using disconnected spreadsheets and manual communication.",
+  "solution": "Haramain Platform centralizes operational data in a white-label system with real-time seat synchronization, structured package management, and role-based dashboards.",
+  "result": "The platform reduces duplicate booking risk, improves operational visibility, and provides a reusable SaaS foundation for multiple travel agencies.",
+  "architectureDescription": "The application uses Flutter and GetX for presentation and state management, repository abstraction for data access, and PocketBase for backend services and realtime synchronization.",
+  "architectureImage": null,
+  "timeline": [
+    {
+      "period": "Phase 1",
+      "title": "MVP Foundation",
+      "description": "Built authentication flow, admin and jamaah dashboards, and travel package management."
+    },
+    {
+      "period": "Phase 2",
+      "title": "Smart Seat Booking",
+      "description": "Implemented visual seat grids, booking validation, seat status, and conflict prevention."
+    },
+    {
+      "period": "Phase 3",
+      "title": "Operational Modules",
+      "description": "Added itinerary, jamaah documents, group assignments, and white-label configuration."
+    }
+  ],
+  "statistics": {
+    "duration": "Ongoing",
+    "version": "0.9.0",
+    "modules": 12,
+    "screens": 24,
+    "linesOfCode": 18000,
+    "contributors": 1
+  },
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": true,
+  "assets": {
+    "thumbnail": "thumbnail.webp",
+    "hero": "hero.webp",
+    "architecture": "architecture.webp",
+    "gallery": []
+  }
+}

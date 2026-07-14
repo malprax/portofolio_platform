@@ -1,0 +1,69 @@
+{
+  "id": "5",
+  "slug": "veripalm-carbon",
+  "title": "VeriPalm Carbon",
+  "subtitle": "IoT Carbon Monitoring Platform",
+  "shortDescription": "IoT-based carbon monitoring and validation platform for palm plantation environments.",
+  "description": "VeriPalm Carbon is an IoT platform designed to support carbon estimation, environmental monitoring, sensor validation, reporting, and digital data integrity for palm plantation environments.",
+  "category": "IoT & Sustainability",
+  "status": "Research Development",
+  "year": 2026,
+  "thumbnail": "",
+  "gallery": [],
+  "technologies": [
+    "Flutter",
+    "GetX",
+    "IoT",
+    "ESP32",
+    "Sensors",
+    "Hash Validation"
+  ],
+  "platforms": [
+    "Web",
+    "Android",
+    "IoT Device"
+  ],
+  "features": [
+    "Environmental sensor monitoring",
+    "Carbon estimation",
+    "Sensor data validation",
+    "Intervention tracking",
+    "Digital report generation",
+    "Hash-based data integrity",
+    "Dashboard visualization"
+  ],
+  "problem": "Carbon monitoring in palm plantations often lacks continuous field data, transparent validation, and consistent reporting.",
+  "solution": "VeriPalm Carbon connects environmental sensors to a monitoring platform that validates data, estimates carbon indicators, records interventions, and produces structured reports.",
+  "result": "The platform provides a traceable monitoring workflow that can support research, plantation management, and future carbon verification systems.",
+  "architectureDescription": "Sensor nodes transmit environmental data to a backend service. Flutter dashboards retrieve validated records through repository abstractions and generate reports with integrity hashes.",
+  "architectureImage": null,
+  "timeline": [
+    {
+      "period": "Step 1",
+      "title": "Monitoring Platform",
+      "description": "Develop monitoring, carbon estimation, intervention records, reporting, and hash validation."
+    },
+    {
+      "period": "Step 2",
+      "title": "Blockchain Extension",
+      "description": "Add digital certificates, blockchain validation, and optional NFT-based carbon assets."
+    }
+  ],
+  "statistics": {
+    "duration": "Ongoing",
+    "version": "Research Concept",
+    "modules": 7,
+    "screens": 12,
+    "linesOfCode": 7000,
+    "contributors": 1
+  },
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": false,
+  "assets": {
+    "thumbnail": "thumbnail.webp",
+    "hero": "hero.webp",
+    "architecture": "architecture.webp",
+    "gallery": []
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "3",
+  "slug": "retail-pos-system",
+  "title": "Retail POS System",
+  "subtitle": "Point of Sale & Inventory Platform",
+  "shortDescription": "Retail management platform with cashier, inventory, reporting, and Bluetooth receipt printing.",
+  "description": "Retail POS System is a Flutter-based retail management platform designed for cashier operations, menu and product management, stock monitoring, transaction history, reporting, and Bluetooth receipt printing.",
+  "category": "Retail Management",
+  "status": "Production Ready",
+  "year": 2026,
+  "thumbnail": "",
+  "gallery": [],
+  "technologies": [
+    "Flutter",
+    "GetX",
+    "Firebase",
+    "PDF",
+    "Bluetooth"
+  ],
+  "platforms": [
+    "Android",
+    "Web"
+  ],
+  "features": [
+    "Multi-role access",
+    "Point of sale workflow",
+    "Inventory management",
+    "Product and category management",
+    "Transaction history",
+    "Bluetooth receipt printing",
+    "PDF reporting",
+    "Dashboard analytics"
+  ],
+  "problem": "Small retail businesses often depend on manual transaction records, disconnected inventory tracking, and expensive POS software.",
+  "solution": "The system combines cashier operations, product management, stock tracking, reporting, and receipt printing in one Flutter application.",
+  "result": "Retail operators gain faster transaction processing, clearer stock visibility, and reusable digital reporting without requiring expensive enterprise infrastructure.",
+  "architectureDescription": "The application uses Flutter and GetX with repository-based data access. Firebase services support authentication and data storage, while PDF and Bluetooth modules handle reporting and receipt printing.",
+  "architectureImage": null,
+  "timeline": [
+    {
+      "period": "Phase 1",
+      "title": "Core Retail Modules",
+      "description": "Implemented authentication, product categories, menu management, and cashier workflow."
+    },
+    {
+      "period": "Phase 2",
+      "title": "Transaction & Printing",
+      "description": "Added transaction history, Bluetooth receipt printing, and reprint functionality."
+    },
+    {
+      "period": "Phase 3",
+      "title": "Reporting",
+      "description": "Added dashboard statistics, PDF reports, and operational export features."
+    }
+  ],
+  "statistics": {
+    "duration": "6 Months",
+    "version": "1.0.0",
+    "modules": 10,
+    "screens": 22,
+    "linesOfCode": 15000,
+    "contributors": 1
+  },
+  "githubUrl": "https://github.com/malprax/postgetx",
+  "demoUrl": null,
+  "featured": true,
+  "assets": {
+    "thumbnail": "thumbnail.webp",
+    "hero": "hero.webp",
+    "architecture": "architecture.webp",
+    "gallery": []
+  }
+}

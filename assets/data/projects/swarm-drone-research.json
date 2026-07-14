@@ -1,0 +1,75 @@
+{
+  "id": "4",
+  "slug": "swarm-drone-research",
+  "title": "Swarm Drone Research",
+  "subtitle": "Autonomous Multi-Agent Robotic System",
+  "shortDescription": "Swarm drone research for indoor search missions, leader election, and coordinated multi-agent movement.",
+  "description": "Swarm Drone Research focuses on autonomous multi-agent drone coordination for indoor search and inspection missions using leader election, heartbeat monitoring, communication resilience, and time-history analysis.",
+  "category": "Robotics Research",
+  "status": "Research",
+  "year": 2026,
+  "thumbnail": "",
+  "gallery": [],
+  "technologies": [
+    "Python",
+    "ROS",
+    "OpenCV",
+    "Raspberry Pi",
+    "UDP",
+    "Simulation"
+  ],
+  "platforms": [
+    "Linux",
+    "Raspberry Pi",
+    "Simulation"
+  ],
+  "features": [
+    "Leader election",
+    "Heartbeat monitoring",
+    "Multi-agent coordination",
+    "Indoor search mission",
+    "Object detection",
+    "UDP communication",
+    "Time-history analysis",
+    "Monte Carlo evaluation"
+  ],
+  "problem": "Indoor search missions are difficult for individual drones because of communication interruptions, limited coverage, and the risk of single-agent failure.",
+  "solution": "The research develops a coordinated swarm architecture with leader election, heartbeat monitoring, distributed status communication, and multi-agent movement analysis.",
+  "result": "The system provides a research foundation for resilient indoor swarm missions and allows performance evaluation through simulation and time-history data.",
+  "architectureDescription": "Each drone operates as an autonomous agent with local sensing and communication. A leader coordinates mission status while members exchange heartbeat and detection data through UDP and ROS-based workflows.",
+  "architectureImage": null,
+  "timeline": [
+    {
+      "period": "2025",
+      "title": "Simulation Development",
+      "description": "Developed multi-agent movement simulation, mission rooms, and position, velocity, and acceleration logging."
+    },
+    {
+      "period": "2026",
+      "title": "Hardware Experiment",
+      "description": "Integrated Raspberry Pi nodes, camera detection, UDP communication, and ground monitoring."
+    },
+    {
+      "period": "Next Phase",
+      "title": "Autonomous Flight Integration",
+      "description": "Planned integration with flight controllers, ranging sensors, and indoor localization."
+    }
+  ],
+  "statistics": {
+    "duration": "2 Years",
+    "version": "Research Prototype",
+    "modules": 9,
+    "screens": 6,
+    "linesOfCode": 9000,
+    "contributors": 3
+  },
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": true,
+  "assets": {
+    "thumbnail": "thumbnail.webp",
+    "hero": "hero.webp",
+    "architecture": "architecture.webp",
+    "gallery": []
+  }
+}

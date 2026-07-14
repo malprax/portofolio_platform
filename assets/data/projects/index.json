@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "slug": "kavela",
+      "path": "assets/data/projects/kavela.json"
+    },
+    {
+      "slug": "haramain-platform",
+      "path": "assets/data/projects/haramain-platform.json"
+    },
+    {
+      "slug": "retail-pos-system",
+      "path": "assets/data/projects/retail-pos-system.json"
+    },
+    {
+      "slug": "swarm-drone-research",
+      "path": "assets/data/projects/swarm-drone-research.json"
+    },
+    {
+      "slug": "veripalm-carbon",
+      "path": "assets/data/projects/veripalm-carbon.json"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "project": {
+    "name": "Portfolio Platform",
+    "owner": "Aulia Sabril",
+    "company": "Malprax",
+    "type": "portfolio",
+    "framework": "Flutter",
+    "architecture": "GetX Modular"
+  },
+  "toolkit": {
+    "name": "Flix",
+    "version": "0.1.0"
+  },
+  "backup": {
+    "max_size_mb": 100,
+    "keep_history": 5
+  }
+}

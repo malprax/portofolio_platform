@@ -1,0 +1,73 @@
+{
+  "id": "1",
+  "slug": "kavela",
+  "title": "Kavela",
+  "subtitle": "Interactive Spatial Platform",
+  "shortDescription": "Interactive spatial platform for property, exhibition, seat, and tenant management.",
+  "description": "Kavela is an interactive spatial platform designed to manage visual layouts, property plots, exhibition areas, tenant locations, seat maps, and other spatially structured information through an interactive canvas.",
+  "category": "Spatial Technology",
+  "status": "In Development",
+  "year": 2026,
+  "thumbnail": "",
+  "gallery": [],
+  "technologies": [
+    "Flutter",
+    "GetX",
+    "PocketBase",
+    "Canvas",
+    "REST API"
+  ],
+  "platforms": [
+    "Web",
+    "Android",
+    "iOS"
+  ],
+  "features": [
+    "Interactive spatial canvas",
+    "Property plot finder",
+    "Exhibition map management",
+    "Seat booking visualization",
+    "Tenant location management",
+    "Reusable engine architecture",
+    "Multi-platform support"
+  ],
+  "problem": "Property, exhibition, seating, and tenant management systems often rely on static lists or images that are difficult to explore and maintain.",
+  "solution": "Kavela provides an interactive canvas engine that allows users to visualize, select, manage, and update spatial objects directly from a dynamic digital layout.",
+  "result": "The platform creates a reusable foundation for property maps, exhibition layouts, seat booking, and other spatial applications without rebuilding the interaction engine for every project.",
+  "architectureDescription": "Flutter presentation layer uses GetX controllers, repository abstraction, and PocketBase data providers. The interactive canvas engine is separated from business modules so it can be reused across multiple spatial products.",
+  "architectureImage": null,
+  "timeline": [
+    {
+      "period": "Phase 1",
+      "title": "Core Canvas Engine",
+      "description": "Built reusable object rendering, selection, movement, scaling, rotation, and interaction engines."
+    },
+    {
+      "period": "Phase 2",
+      "title": "Spatial Modules",
+      "description": "Added property finder, exhibition map, seat map, and tenant management concepts."
+    },
+    {
+      "period": "Phase 3",
+      "title": "Platform Integration",
+      "description": "Integrated data repositories, PocketBase services, routing, and reusable dashboards."
+    }
+  ],
+  "statistics": {
+    "duration": "Ongoing",
+    "version": "1.0.0",
+    "modules": 8,
+    "screens": 15,
+    "linesOfCode": 12000,
+    "contributors": 1
+  },
+  "githubUrl": null,
+  "demoUrl": null,
+  "featured": true,
+  "assets": {
+    "thumbnail": "thumbnail.webp",
+    "hero": "hero.webp",
+    "architecture": "architecture.webp",
+    "gallery": []
+  }
+}
