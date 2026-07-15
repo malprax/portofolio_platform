@@ -40,3 +40,6 @@ flutter build web --release \
 - [Release Checklist](docs/RELEASE_CHECKLIST.md)
 - [Developer Handbook](docs/DEVELOPER_HANDBOOK.md)
 - [Coding Standards](docs/CODING_STANDARDS.md)
+# Academic content
+
+See [Academic Content Guide](docs/ACADEMIC_CONTENT_GUIDE.md) for the local JSON schemas, validation workflow, and future PocketBase mapping.

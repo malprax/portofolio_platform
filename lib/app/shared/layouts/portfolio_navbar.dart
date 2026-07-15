@@ -99,7 +99,7 @@ class _Brand extends StatelessWidget {
                     if (!hideSubtitle) ...[
                       const SizedBox(height: AppSpacing.xs),
                       Text(
-                        'Software & Hardware Developer',
+                        'Lecturer • Software Engineer • Researcher',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

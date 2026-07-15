@@ -5,6 +5,9 @@ import 'package:portofolio_platform/app/data/models/project_model.dart';
 import 'package:portofolio_platform/app/modules/projects/widgets/project_technology.dart';
 import 'package:portofolio_platform/app/modules/projects/widgets/project_card/project_card.dart';
 import 'package:portofolio_platform/app/routes/app_routes.dart';
+import 'package:portofolio_platform/app/modules/about/bindings/about_binding.dart';
+import 'package:portofolio_platform/app/modules/about/views/about_view.dart';
+import 'package:portofolio_platform/app/modules/about/controllers/about_controller.dart';
 import 'package:portofolio_platform/main.dart';
 
 void main() {
@@ -15,8 +18,17 @@ void main() {
     await tester.pump(const Duration(milliseconds: 350));
     await tester.pumpAndSettle();
 
-    expect(find.text('Aulia Sabril'), findsOneWidget);
-    expect(find.text('Software & Hardware Developer'), findsOneWidget);
+    expect(find.text('Aulia Sabril'), findsWidgets);
+    expect(
+      find.textContaining('Lecturer and Applied Researcher'),
+      findsOneWidget,
+    );
+    expect(find.text('Research & Professional Areas'), findsOneWidget);
+    expect(find.text('Featured Projects'), findsOneWidget);
+    expect(find.text('Selected Publications'), findsOneWidget);
+    expect(find.text('Teaching & Academic Engagement'), findsOneWidget);
+    expect(find.text('Publication records are being prepared'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
   });
 
   testWidgets('project card navigates with its dynamic slug', (
@@ -72,6 +84,23 @@ void main() {
 
     expect(Get.currentRoute, '/projects/kavela');
     expect(find.text('kavela'), findsOneWidget);
+  });
+
+  testWidgets('About page uses academic content without dummy actions', (
+    WidgetTester tester,
+  ) async {
+    Get.reset();
+    await tester.pumpWidget(
+      GetMaterialApp(initialBinding: AboutBinding(), home: const AboutView()),
+    );
+    await Get.find<AboutController>().loadContent();
+    await tester.pumpAndSettle();
+
+    expect(find.text("Hi, I'm Aulia Sabril."), findsOneWidget);
+    expect(find.text('Artificial Intelligence'), findsOneWidget);
+    expect(find.text('Download CV'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'GitHub'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'LinkedIn'), findsNothing);
   });
 
   testWidgets('project technology renders architecture placeholder', (

@@ -24,7 +24,7 @@ class HeroBadge extends StatelessWidget {
           Icon(Icons.circle, size: 10, color: Colors.greenAccent),
           SizedBox(width: AppSpacing.sm),
           Text(
-            'AVAILABLE FOR FREELANCE',
+            'ACADEMIA • ENGINEERING • INDUSTRY',
             style: TextStyle(
               color: AppColors.textPrimary,
               fontWeight: FontWeight.w600,

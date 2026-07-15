@@ -6,11 +6,9 @@ import '../widgets/call_to_action/call_to_action_section.dart';
 import '../widgets/featured_projects/featured_projects_section.dart';
 import '../widgets/hero/hero_section.dart';
 import '../widgets/hero/hero_statistics.dart';
-import '../widgets/process/home_process_section.dart';
+import '../widgets/publications/publications_section.dart';
 import '../widgets/research/research_section.dart';
-import '../widgets/services/home_services_section.dart';
-import '../widgets/technology/technology_section.dart';
-import '../widgets/why_choose_me/why_choose_me_section.dart';
+import '../widgets/teaching/teaching_section.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -28,17 +26,13 @@ class HomeView extends StatelessWidget {
             child: HeroStatistics(),
           ),
 
-          FeaturedProjectsSection(),
-
-          HomeProcessSection(),
-
-          TechnologySection(),
-
-          HomeServicesSection(),
-
           ResearchSection(),
 
-          WhyChooseMeSection(),
+          FeaturedProjectsSection(),
+
+          PublicationsSection(),
+
+          TeachingSection(),
 
           CallToActionSection(),
         ],

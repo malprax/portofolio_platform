@@ -1,0 +1,8 @@
+[
+  {"id":"heat-transfer","title":"Heat Transfer","description":"Thermal engineering principles and applied analysis.","level":"","institution":"","category":"Engineering","keywords":["thermal engineering"],"sortOrder":1},
+  {"id":"embedded-systems","title":"Embedded Systems","description":"Microcontroller-based systems and hardware-software integration.","level":"","institution":"","category":"Engineering","keywords":["microcontrollers","embedded"],"sortOrder":2},
+  {"id":"instrumentation","title":"Instrumentation","description":"Measurement, sensors, and engineering instrumentation.","level":"","institution":"","category":"Engineering","keywords":["measurement","sensors"],"sortOrder":3},
+  {"id":"artificial-intelligence","title":"Artificial Intelligence","description":"Foundations and practical applications of intelligent systems.","level":"","institution":"","category":"Computing","keywords":["AI"],"sortOrder":4},
+  {"id":"flutter-application-development","title":"Flutter Application Development","description":"Cross-platform application design and implementation.","level":"","institution":"","category":"Software Development","keywords":["Flutter","cross-platform"],"sortOrder":5},
+  {"id":"robotics","title":"Robotics","description":"Robotic systems, control concepts, and applied experimentation.","level":"","institution":"","category":"Engineering","keywords":["robotics","control"],"sortOrder":6}
+]

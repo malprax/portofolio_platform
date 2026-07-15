@@ -22,6 +22,7 @@ class SiteConfig {
       'https://scholar.google.com/scholar?q=Aulia+Sabril';
   static const companyName = 'Malprax';
   static const companyWebsite = 'https://malprax.com';
+  static const careerStartYear = 2012;
 
   static const analyticsEnabled = bool.fromEnvironment('ANALYTICS_ENABLED');
   static const analyticsEndpoint = String.fromEnvironment('ANALYTICS_ENDPOINT');

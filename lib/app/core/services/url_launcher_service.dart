@@ -42,10 +42,6 @@ class UrlLauncherService {
     return openWebsite(url);
   }
 
-  static Future<bool> openCv(String url) {
-    return openWebsite(url);
-  }
-
   static Future<bool> openEmail({
     required String email,
     String? subject,

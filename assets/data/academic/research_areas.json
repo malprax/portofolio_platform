@@ -1,0 +1,10 @@
+[
+  {"id":"artificial-intelligence","title":"Artificial Intelligence","description":"Applied intelligent systems for practical engineering problems.","iconName":"psychology","keywords":["AI","intelligent systems"],"sortOrder":1},
+  {"id":"computer-vision","title":"Computer Vision","description":"Camera-based perception and visual analysis applications.","iconName":"visibility","keywords":["vision","image analysis"],"sortOrder":2},
+  {"id":"robotics-autonomous-systems","title":"Robotics and Autonomous Systems","description":"Robotic coordination, simulation, and autonomous-system research.","iconName":"robotics","keywords":["robotics","autonomous systems"],"sortOrder":3},
+  {"id":"internet-of-things","title":"Internet of Things","description":"Connected sensors, embedded devices, and monitoring platforms.","iconName":"sensors","keywords":["IoT","embedded systems"],"sortOrder":4},
+  {"id":"software-architecture","title":"Software Architecture","description":"Maintainable application and SaaS platform architecture.","iconName":"architecture","keywords":["software","SaaS"],"sortOrder":5},
+  {"id":"flutter-cross-platform","title":"Flutter and Cross-Platform Development","description":"Responsive applications for mobile, web, and desktop.","iconName":"devices","keywords":["Flutter","cross-platform"],"sortOrder":6},
+  {"id":"applied-engineering-research","title":"Applied Engineering Research","description":"Evidence-led investigation of real engineering challenges.","iconName":"science","keywords":["engineering","applied research"],"sortOrder":7},
+  {"id":"engineering-education","title":"Engineering Education","description":"Connecting engineering theory with hands-on technical practice.","iconName":"school","keywords":["education","engineering"],"sortOrder":8}
+]

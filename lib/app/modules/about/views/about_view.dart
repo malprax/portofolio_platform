@@ -1,35 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:portofolio_platform/app/shared/widgets/skill_chip.dart';
 
 import '../../../shared/layouts/page_section.dart';
 import '../../../shared/layouts/portfolio_page.dart';
-import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/section_title.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
+import '../../../data/models/professional_area_model.dart';
+import '../../../data/models/professional_profile_model.dart';
+import '../controllers/about_controller.dart';
 
-class AboutView extends StatelessWidget {
+class AboutView extends GetView<AboutController> {
   const AboutView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const PortfolioPage(
-      child: Column(
-        children: [
-          _AboutHeroSection(),
-          _SkillsSection(),
-          _FocusSection(),
-          _PhilosophySection(),
-          _AboutActionSection(),
-        ],
-      ),
+    return PortfolioPage(
+      child: Obx(() {
+        final areas = controller.researchAreas.toList();
+        return Column(
+          children: [
+            _AboutHeroSection(profile: controller.profile.value),
+            _SkillsSection(areas: areas),
+            const _FocusSection(),
+            const _PhilosophySection(),
+          ],
+        );
+      }),
     );
   }
 }
 
 class _AboutHeroSection extends StatelessWidget {
-  const _AboutHeroSection();
+  final ProfessionalProfileModel? profile;
+  const _AboutHeroSection({required this.profile});
 
   @override
   Widget build(BuildContext context) {
@@ -37,22 +43,24 @@ class _AboutHeroSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionTitle(
+          SectionTitle(
             title: 'About Me',
-            subtitle:
-                'Software Developer, Robotics Researcher, and Lecturer focused on building practical software platforms and intelligent robotic systems.',
+            subtitle: profile == null
+                ? 'Lecturer, Software Engineer, and Applied Researcher.'
+                : '${profile!.academicTitle} • ${profile!.professionalTitle}',
           ),
           const SizedBox(height: AppSpacing.xxl),
           Text(
-            "Hi, I'm Aulia Sabril.",
+            "Hi, I'm ${profile?.fullName.isNotEmpty == true ? profile!.fullName : 'Aulia Sabril'}.",
             style: Theme.of(context).textTheme.headlineMedium,
           ),
           const SizedBox(height: AppSpacing.md),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 860),
             child: Text(
-              'I build scalable software platforms, interactive spatial systems, and intelligent robotic solutions. '
-              'My work combines software engineering, robotics research, and academic experience to create practical solutions for real-world problems.',
+              profile?.biography.isNotEmpty == true
+                  ? profile!.biography
+                  : 'Building impactful software, conducting applied research, and bridging academia with industry.',
               style: Theme.of(context).textTheme.bodyLarge,
             ),
           ),
@@ -63,32 +71,24 @@ class _AboutHeroSection extends StatelessWidget {
 }
 
 class _SkillsSection extends StatelessWidget {
-  const _SkillsSection();
+  final List<ProfessionalAreaModel> areas;
+  const _SkillsSection({required this.areas});
 
   @override
   Widget build(BuildContext context) {
-    return const PageSection(
-      padding: EdgeInsets.symmetric(vertical: AppSpacing.xxl),
+    return PageSection(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionTitle(title: 'What I Do'),
-          SizedBox(height: AppSpacing.lg),
+          const SectionTitle(title: 'What I Do'),
+          const SizedBox(height: AppSpacing.lg),
           Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
-            children: [
-              SkillChip(label: 'Flutter Development'),
-              SkillChip(label: 'Cross Platform Apps'),
-              SkillChip(label: 'GetX Architecture'),
-              SkillChip(label: 'PocketBase Backend'),
-              SkillChip(label: 'Multi-Tenant SaaS'),
-              SkillChip(label: 'Interactive Spatial Platform'),
-              SkillChip(label: 'Robotics Research'),
-              SkillChip(label: 'Computer Vision'),
-              SkillChip(label: 'IoT & Embedded Systems'),
-              SkillChip(label: 'Research Publication'),
-            ],
+            children: areas
+                .map((area) => SkillChip(label: area.title))
+                .toList(),
           ),
         ],
       ),
@@ -165,42 +165,6 @@ class _PhilosophySection extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _AboutActionSection extends StatelessWidget {
-  const _AboutActionSection();
-
-  @override
-  Widget build(BuildContext context) {
-    return PageSection(
-      padding: const EdgeInsets.only(
-        top: AppSpacing.xxl,
-        bottom: AppSpacing.section,
-      ),
-      child: Wrap(
-        spacing: AppSpacing.md,
-        runSpacing: AppSpacing.md,
-        children: [
-          AppButton(label: 'Download CV', onPressed: () {}),
-          AppButton(
-            label: 'GitHub',
-            variant: AppButtonVariant.secondary,
-            onPressed: () {},
-          ),
-          AppButton(
-            label: 'LinkedIn',
-            variant: AppButtonVariant.secondary,
-            onPressed: () {},
-          ),
-          AppButton(
-            label: 'Email',
-            variant: AppButtonVariant.secondary,
-            onPressed: () {},
-          ),
-        ],
       ),
     );
   }

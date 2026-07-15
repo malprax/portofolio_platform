@@ -7,16 +7,12 @@ class HeroTechnology extends StatelessWidget {
 
   static const items = [
     'Flutter',
-    'PocketBase',
-    'Python',
-    'ROS2',
-    'OpenCV',
-    'ESP32',
-    'Arduino',
-    'Raspberry Pi',
-    'IoT',
-    'AI',
-    'SaaS',
+    'Cross-Platform Systems',
+    'SaaS Architecture',
+    'Artificial Intelligence',
+    'Computer Vision',
+    'Robotics',
+    'IoT & Embedded Systems',
   ];
 
   @override

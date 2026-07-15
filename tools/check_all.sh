@@ -48,6 +48,18 @@ else
   FAILED=1
 fi
 
+ACADEMIC_VALIDATOR_FILE="tools/validate_academic_json.py"
+
+if [ -f "$ACADEMIC_VALIDATOR_FILE" ]; then
+  run_check \
+    "Validate Academic JSON" \
+    python3 "$ACADEMIC_VALIDATOR_FILE"
+else
+  echo
+  echo "SKIP: $ACADEMIC_VALIDATOR_FILE was not found."
+  FAILED=1
+fi
+
 run_check \
   "Format Dart Source" \
   dart format \

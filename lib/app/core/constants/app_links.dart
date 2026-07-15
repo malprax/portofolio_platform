@@ -38,14 +38,6 @@ class AppLinks {
   static const googleScholar = SiteConfig.googleScholar;
 
   // ==========================================================
-  // DOCUMENTS
-  // ==========================================================
-
-  static const cv = '$website/files/cv.pdf';
-
-  static const resume = cv;
-
-  // ==========================================================
   // COMPANY
   // ==========================================================
 

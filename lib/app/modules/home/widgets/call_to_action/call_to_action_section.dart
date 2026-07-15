@@ -31,7 +31,7 @@ class CallToActionSection extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              'Ready to Build Your Next Platform?',
+              'Let’s Collaborate',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineMedium,
             ),
@@ -39,14 +39,14 @@ class CallToActionSection extends StatelessWidget {
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 680),
               child: Text(
-                'Let’s turn your idea into a scalable Flutter application, SaaS platform, dashboard, or intelligent system.',
+                'Open to academic collaboration, applied research, software development, industry partnerships, and student or institutional initiatives.',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
             AppButton(
-              label: 'Contact Me',
+              label: 'Contact',
               onPressed: () => Get.toNamed(AppRoutes.contact),
             ),
           ],
