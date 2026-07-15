@@ -132,14 +132,62 @@ def draw_architecture(slug: str, layers: list[tuple[str, str]]) -> None:
         )
 
         if index < len(layers) - 1:
-            arrow_x = x + box_width + 7
+            # Keep the complete arrow inside the 26 px gap. Previously its tip
+            # extended beneath the next card, making the arrowhead disappear.
+            arrow_x = x + box_width + 4
             arrow_y = box_y + 110
-            draw.line((arrow_x, arrow_y, arrow_x + 16, arrow_y), fill=accent, width=4)
-            draw.polygon([(arrow_x + 16, arrow_y - 7), (arrow_x + 24, arrow_y), (arrow_x + 16, arrow_y + 7)], fill=accent)
+            shaft_end = arrow_x + 12
+            arrow_tip = arrow_x + 22
+            draw.line(
+                (arrow_x, arrow_y, shaft_end, arrow_y),
+                fill=accent,
+                width=7,
+            )
+            draw.polygon(
+                [
+                    (shaft_end, arrow_y - 10),
+                    (arrow_tip, arrow_y),
+                    (shaft_end, arrow_y + 10),
+                ],
+                fill=accent,
+            )
 
     draw.rounded_rectangle((82, 520, 1198, 622), radius=18, fill=(10, 19, 34), outline=(35, 52, 76), width=1)
     draw.text((108, 542), "FLOW", font=font(14, True), fill=accent)
-    draw.text((108, 572), "Presentation  →  application state  →  domain logic  →  data boundary  →  platform services", font=font(18), fill=(184, 197, 215))
+    flow_steps = [
+        "Presentation",
+        "application state",
+        "domain logic",
+        "data boundary",
+        "platform services",
+    ]
+    flow_font = font(18)
+    flow_x = 108
+    flow_y = 572
+    arrow_y = 584
+
+    for index, step in enumerate(flow_steps):
+        draw.text((flow_x, flow_y), step, font=flow_font, fill=(184, 197, 215))
+        bounds = draw.textbbox((flow_x, flow_y), step, font=flow_font)
+        flow_x = bounds[2] + 14
+
+        if index < len(flow_steps) - 1:
+            shaft_end = flow_x + 18
+            arrow_tip = shaft_end + 8
+            draw.line(
+                (flow_x, arrow_y, shaft_end, arrow_y),
+                fill=accent,
+                width=5,
+            )
+            draw.polygon(
+                [
+                    (shaft_end, arrow_y - 7),
+                    (arrow_tip, arrow_y),
+                    (shaft_end, arrow_y + 7),
+                ],
+                fill=accent,
+            )
+            flow_x = arrow_tip + 14
 
     output = ASSET_ROOT / slug / "architecture.webp"
     image.save(output, "WEBP", quality=88, method=6)
