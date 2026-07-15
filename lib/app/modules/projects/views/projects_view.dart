@@ -17,7 +17,6 @@ import '../controllers/projects_controller.dart';
 import '../widgets/project_filter.dart';
 import '../widgets/project_grid.dart';
 import '../widgets/project_header.dart';
-import '../controllers/project_detail_controller.dart';
 
 class ProjectsView extends StatefulWidget {
   const ProjectsView({super.key});
@@ -83,10 +82,6 @@ class _ProjectsViewState extends State<ProjectsView> {
 
   Future<void> _openProject(ProjectModel project) async {
     final route = AppRoutes.projectDetailFor(project.slug);
-
-    if (Get.isRegistered<ProjectDetailController>()) {
-      await Get.delete<ProjectDetailController>(force: true);
-    }
 
     _track('project_opened', {'slug': project.slug});
     Get.toNamed(route);

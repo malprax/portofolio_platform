@@ -133,11 +133,11 @@ class _RelatedProjectCardState extends State<_RelatedProjectCard> {
       });
     }
 
-    if (Get.isRegistered<ProjectDetailController>()) {
-      await Get.delete<ProjectDetailController>(force: true);
-    }
-
     await Get.offNamed(targetRoute, preventDuplicates: false);
+
+    if (Get.isRegistered<ProjectDetailController>()) {
+      await Get.find<ProjectDetailController>().loadProject();
+    }
 
     _isNavigating = false;
   }

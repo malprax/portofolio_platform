@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../controllers/project_detail_controller.dart';
+
 import '../../../data/models/project_model.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/layouts/page_section.dart';
@@ -127,10 +129,14 @@ class _NavigationCardState extends State<_NavigationCard> {
         duration: const Duration(milliseconds: 180),
         curve: Curves.easeOut,
         child: AppCard(
-          onTap: () {
+          onTap: () async {
             final targetRoute = AppRoutes.projectDetailFor(project.slug);
 
-            Get.offAllNamed(targetRoute);
+            await Get.offNamed(targetRoute, preventDuplicates: false);
+
+            if (Get.isRegistered<ProjectDetailController>()) {
+              await Get.find<ProjectDetailController>().loadProject();
+            }
           },
           child: Row(
             textDirection: isPrevious ? TextDirection.ltr : TextDirection.rtl,
