@@ -1,11 +1,11 @@
 {
-    "name": "Aulia Sabril Portfolio",
+    "name": "Aulia Sabril Academic Portfolio",
     "short_name": "Aulia Sabril",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#070d19",
     "theme_color": "#070d19",
-    "description": "Software, IoT, and robotics portfolio of Aulia Sabril.",
+    "description": "Academic and professional portfolio of Aulia Sabril, lecturer, software engineer, and applied researcher.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

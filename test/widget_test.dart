@@ -5,9 +5,12 @@ import 'package:portofolio_platform/app/data/models/project_model.dart';
 import 'package:portofolio_platform/app/modules/projects/widgets/project_technology.dart';
 import 'package:portofolio_platform/app/modules/projects/widgets/project_card/project_card.dart';
 import 'package:portofolio_platform/app/routes/app_routes.dart';
-import 'package:portofolio_platform/app/modules/about/bindings/about_binding.dart';
 import 'package:portofolio_platform/app/modules/about/views/about_view.dart';
 import 'package:portofolio_platform/app/modules/about/controllers/about_controller.dart';
+import 'package:portofolio_platform/app/data/models/professional_area_model.dart';
+import 'package:portofolio_platform/app/data/models/professional_profile_model.dart';
+import 'package:portofolio_platform/app/data/providers/academic_content_provider.dart';
+import 'package:portofolio_platform/app/data/repositories/academic_content_repository.dart';
 import 'package:portofolio_platform/main.dart';
 
 void main() {
@@ -90,17 +93,36 @@ void main() {
     WidgetTester tester,
   ) async {
     Get.reset();
-    await tester.pumpWidget(
-      GetMaterialApp(initialBinding: AboutBinding(), home: const AboutView()),
+    final controller = AboutController(
+      repository: AcademicContentRepository(
+        provider: AcademicContentProvider(),
+      ),
+      loadOnInit: false,
     );
-    await Get.find<AboutController>().loadContent();
-    await tester.pumpAndSettle();
+    controller.profile.value = const ProfessionalProfileModel(
+      fullName: 'Aulia Sabril',
+      academicTitle: 'Lecturer and Applied Researcher',
+      professionalTitle: 'Software Engineer',
+      biography: 'Verified biography',
+    );
+    controller.researchAreas.value = const [
+      ProfessionalAreaModel(
+        id: 'artificial-intelligence',
+        title: 'Artificial Intelligence',
+        description: 'Applied intelligent systems.',
+      ),
+    ];
+    Get.put<AboutController>(controller);
+    await tester.pumpWidget(const GetMaterialApp(home: AboutView()));
+    await tester.pump();
 
     expect(find.text("Hi, I'm Aulia Sabril."), findsOneWidget);
     expect(find.text('Artificial Intelligence'), findsOneWidget);
     expect(find.text('Download CV'), findsNothing);
     expect(find.widgetWithText(TextButton, 'GitHub'), findsNothing);
     expect(find.widgetWithText(TextButton, 'LinkedIn'), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    Get.reset();
   });
 
   testWidgets('project technology renders architecture placeholder', (

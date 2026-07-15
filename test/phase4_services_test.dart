@@ -27,6 +27,8 @@ void main() {
     expect(projects.canonicalUrl, '${SiteConfig.baseUrl}/projects');
     expect(SeoService.forRoute('/about').path, '/about');
     expect(SeoService.forRoute('/contact').path, '/contact');
+    expect(SeoService.forRoute('/').title, contains('Applied Researcher'));
+    expect(SeoService.forRoute('/about').description, contains('lecturer'));
   });
 
   test('analytics records and delivers enabled events', () async {

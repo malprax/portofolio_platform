@@ -6,15 +6,17 @@ import '../../../data/repositories/academic_content_repository.dart';
 
 class AboutController extends GetxController {
   final AcademicContentRepository repository;
-  AboutController({required this.repository});
+  final bool loadOnInit;
+  AboutController({required this.repository, this.loadOnInit = true});
 
   final profile = Rxn<ProfessionalProfileModel>();
   final researchAreas = <ProfessionalAreaModel>[].obs;
+  late final Future<void> initialLoad;
 
   @override
   void onInit() {
     super.onInit();
-    loadContent();
+    initialLoad = loadOnInit ? loadContent() : Future<void>.value();
   }
 
   Future<void> loadContent() async {

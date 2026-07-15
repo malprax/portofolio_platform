@@ -16,10 +16,13 @@ void applySeoToDocument({
   _meta('property', 'og:url', canonicalUrl);
   _meta('property', 'og:image', imageUrl);
   _meta('property', 'og:type', type);
+  _meta('property', 'og:site_name', 'Aulia Sabril Academic Portfolio');
+  _meta('property', 'og:locale', 'en_US');
   _meta('name', 'twitter:card', 'summary_large_image');
   _meta('name', 'twitter:title', title);
   _meta('name', 'twitter:description', description);
   _meta('name', 'twitter:image', imageUrl);
+  _meta('name', 'twitter:image:alt', 'Aulia Sabril Academic Portfolio');
 
   final canonical =
       html.document.head?.querySelector('link[rel="canonical"]') ??

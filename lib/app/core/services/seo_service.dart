@@ -26,7 +26,8 @@ class SeoService extends GetxService {
     if (path == AppRoutes.projects) {
       return const SeoMetadata(
         title: 'Projects — Aulia Sabril',
-        description: 'Explore software, Flutter, IoT, and robotics projects.',
+        description:
+            'Explore selected software engineering, Flutter, SaaS, IoT, AI, and robotics projects by Aulia Sabril.',
         path: AppRoutes.projects,
       );
     }
@@ -34,7 +35,7 @@ class SeoService extends GetxService {
       return const SeoMetadata(
         title: 'About — Aulia Sabril',
         description:
-            'Learn about Aulia Sabril’s engineering experience and focus.',
+            'Learn about Aulia Sabril’s work as a lecturer, software engineer, and applied researcher.',
         path: AppRoutes.about,
       );
     }
@@ -42,7 +43,7 @@ class SeoService extends GetxService {
       return const SeoMetadata(
         title: 'Contact — Aulia Sabril',
         description:
-            'Contact Aulia Sabril about software, IoT, or research work.',
+            'Contact Aulia Sabril about academic collaboration, applied research, software development, or industry partnerships.',
         path: AppRoutes.contact,
       );
     }

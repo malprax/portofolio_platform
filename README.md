@@ -1,6 +1,6 @@
-# Aulia Sabril Portfolio Platform
+# Aulia Sabril Academic Portfolio
 
-Responsive Flutter portfolio for software, Flutter, IoT, and robotics work. Project content is loaded from JSON through provider/repository boundaries; search covers nine project fields and categories, featured projects, related projects, and asset paths remain data-driven.
+Responsive Flutter academic and professional portfolio for research, teaching, software engineering, Flutter, AI, IoT, and robotics work. Project and academic content are loaded from JSON through provider/repository boundaries.
 
 ## Development
 

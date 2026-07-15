@@ -2,10 +2,11 @@ class SiteConfig {
   SiteConfig._();
 
   static const siteName = 'Aulia Sabril Portfolio';
-  static const defaultTitle = 'Aulia Sabril — Software & Hardware Developer';
+  static const defaultTitle =
+      'Aulia Sabril — Lecturer, Software Engineer, and Applied Researcher';
   static const defaultDescription =
-      'Aulia Sabril\'s portfolio of software platforms, Flutter applications, '
-      'IoT systems, and robotics research.';
+      'Academic and professional portfolio of Aulia Sabril, featuring applied '
+      'research, software engineering, teaching, Flutter, AI, robotics, and IoT.';
 
   /// Override for production builds with `--dart-define=SITE_BASE_URL=...`.
   static const baseUrl = String.fromEnvironment(
