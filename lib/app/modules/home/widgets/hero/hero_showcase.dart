@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../routes/app_routes.dart';
+import '../../../../data/models/project_model.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_radius.dart';
 import '../../../../theme/app_spacing.dart';
+import '../../controllers/home_controller.dart';
 
 class HeroShowcase extends StatefulWidget {
   final double maxWidth;
@@ -61,34 +63,35 @@ class _HeroShowcaseState extends State<HeroShowcase> {
                   ),
                 ],
               ),
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _ShowcaseHeader(),
-                  SizedBox(height: AppSpacing.lg),
-                  _ProjectPreview(
-                    slug: 'kavela',
-                    icon: Icons.map_outlined,
-                    title: 'Kavela',
-                    subtitle: 'Interactive Spatial Platform',
-                    status: 'In Development',
-                  ),
-                  SizedBox(height: AppSpacing.md),
-                  _ProjectPreview(
-                    slug: 'haramain-platform',
-                    icon: Icons.flight_takeoff_rounded,
-                    title: 'Haramain',
-                    subtitle: 'Travel & Umrah SaaS',
-                    status: 'MVP',
-                  ),
-                  SizedBox(height: AppSpacing.md),
-                  _ProjectPreview(
-                    slug: 'swarm-drone-research',
-                    icon: Icons.precision_manufacturing_outlined,
-                    title: 'Swarm Drone',
-                    subtitle: 'Robotics Research',
-                    status: 'Research',
-                  ),
+                  const _ShowcaseHeader(),
+                  const SizedBox(height: AppSpacing.lg),
+                  Obx(() {
+                    final projects =
+                        Get.find<HomeController>().currentWorkProjects;
+
+                    if (projects.isEmpty) {
+                      return const SizedBox(
+                        height: 80,
+                        child: Center(child: CircularProgressIndicator()),
+                      );
+                    }
+
+                    return Column(
+                      children: [
+                        for (
+                          var index = 0;
+                          index < projects.length;
+                          index++
+                        ) ...[
+                          if (index > 0) const SizedBox(height: AppSpacing.md),
+                          _ProjectPreview(project: projects[index]),
+                        ],
+                      ],
+                    );
+                  }),
                 ],
               ),
             ),
@@ -139,19 +142,9 @@ class _ShowcaseHeader extends StatelessWidget {
 }
 
 class _ProjectPreview extends StatefulWidget {
-  final String slug;
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final String status;
+  final ProjectModel project;
 
-  const _ProjectPreview({
-    required this.slug,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.status,
-  });
+  const _ProjectPreview({required this.project});
 
   @override
   State<_ProjectPreview> createState() => _ProjectPreviewState();
@@ -161,7 +154,7 @@ class _ProjectPreviewState extends State<_ProjectPreview> {
   bool _hovered = false;
 
   void _openProject() {
-    final route = AppRoutes.projectDetail.replaceFirst(':slug', widget.slug);
+    final route = AppRoutes.projectDetailFor(widget.project.slug);
 
     Get.toNamed(route);
   }
@@ -209,7 +202,10 @@ class _ProjectPreviewState extends State<_ProjectPreview> {
                   ),
                   borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
-                child: Icon(widget.icon, color: AppColors.primary),
+                child: Icon(
+                  _projectIcon(widget.project),
+                  color: AppColors.primary,
+                ),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
@@ -217,7 +213,7 @@ class _ProjectPreviewState extends State<_ProjectPreview> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.title,
+                      widget.project.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -226,7 +222,7 @@ class _ProjectPreviewState extends State<_ProjectPreview> {
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      widget.subtitle,
+                      widget.project.subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -253,7 +249,7 @@ class _ProjectPreviewState extends State<_ProjectPreview> {
                         borderRadius: BorderRadius.circular(AppRadius.xl),
                       ),
                       child: Text(
-                        widget.status,
+                        widget.project.status,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -285,5 +281,16 @@ class _ProjectPreviewState extends State<_ProjectPreview> {
         ),
       ),
     );
+  }
+
+  IconData _projectIcon(ProjectModel project) {
+    final category = project.category.toLowerCase();
+    if (category.contains('robot')) {
+      return Icons.precision_manufacturing_outlined;
+    }
+    if (category.contains('travel')) return Icons.flight_takeoff_rounded;
+    if (category.contains('retail')) return Icons.point_of_sale_outlined;
+    if (category.contains('iot')) return Icons.sensors_outlined;
+    return Icons.dashboard_customize_outlined;
   }
 }

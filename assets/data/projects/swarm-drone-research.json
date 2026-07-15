@@ -8,8 +8,6 @@
   "category": "Robotics Research",
   "status": "Research",
   "year": 2026,
-  "thumbnail": "",
-  "gallery": [],
   "technologies": [
     "Python",
     "ROS",
@@ -37,7 +35,6 @@
   "solution": "The research develops a coordinated swarm architecture with leader election, heartbeat monitoring, distributed status communication, and multi-agent movement analysis.",
   "result": "The system provides a research foundation for resilient indoor swarm missions and allows performance evaluation through simulation and time-history data.",
   "architectureDescription": "Each drone operates as an autonomous agent with local sensing and communication. A leader coordinates mission status while members exchange heartbeat and detection data through UDP and ROS-based workflows.",
-  "architectureImage": null,
   "timeline": [
     {
       "period": "2025",

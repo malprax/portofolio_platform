@@ -8,8 +8,6 @@
   "category": "IoT & Sustainability",
   "status": "Research Development",
   "year": 2026,
-  "thumbnail": "",
-  "gallery": [],
   "technologies": [
     "Flutter",
     "GetX",
@@ -36,7 +34,6 @@
   "solution": "VeriPalm Carbon connects environmental sensors to a monitoring platform that validates data, estimates carbon indicators, records interventions, and produces structured reports.",
   "result": "The platform provides a traceable monitoring workflow that can support research, plantation management, and future carbon verification systems.",
   "architectureDescription": "Sensor nodes transmit environmental data to a backend service. Flutter dashboards retrieve validated records through repository abstractions and generate reports with integrity hashes.",
-  "architectureImage": null,
   "timeline": [
     {
       "period": "Step 1",

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../data/models/project_model.dart';
+import '../../../core/services/project_catalog_service.dart';
+import '../../../core/services/project_asset_service.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/layouts/page_section.dart';
 import '../../../shared/widgets/app_card.dart';
@@ -23,75 +25,11 @@ class ProjectRelated extends StatelessWidget {
   });
 
   List<ProjectModel> get relatedProjects {
-    final candidates =
-        projects
-            .where((project) => project.slug != currentProject.slug)
-            .map(
-              (project) => _ScoredProject(
-                project: project,
-                score: _calculateScore(project),
-              ),
-            )
-            .toList()
-          ..sort(_compareProjects);
-
-    return candidates.take(limit).map((item) => item.project).toList();
-  }
-
-  int _compareProjects(_ScoredProject first, _ScoredProject second) {
-    final scoreComparison = second.score.compareTo(first.score);
-
-    if (scoreComparison != 0) {
-      return scoreComparison;
-    }
-
-    final yearComparison = second.project.year.compareTo(first.project.year);
-
-    if (yearComparison != 0) {
-      return yearComparison;
-    }
-
-    return first.project.title.compareTo(second.project.title);
-  }
-
-  int _calculateScore(ProjectModel candidate) {
-    var score = 0;
-
-    if (_normalize(candidate.category) == _normalize(currentProject.category)) {
-      score += 5;
-    }
-
-    final currentTechnologies = currentProject.technologies
-        .map(_normalize)
-        .where((technology) => technology.isNotEmpty)
-        .toSet();
-
-    final candidateTechnologies = candidate.technologies
-        .map(_normalize)
-        .where((technology) => technology.isNotEmpty)
-        .toSet();
-
-    final matchingTechnologies = currentTechnologies.intersection(
-      candidateTechnologies,
+    return ProjectCatalogService.related(
+      currentProject: currentProject,
+      projects: projects,
+      limit: limit,
     );
-
-    score += matchingTechnologies.length * 3;
-
-    if (_normalize(candidate.status) == _normalize(currentProject.status)) {
-      score += 1;
-    }
-
-    final yearDifference = (candidate.year - currentProject.year).abs();
-
-    if (yearDifference <= 1) {
-      score += 1;
-    }
-
-    return score;
-  }
-
-  String _normalize(String value) {
-    return value.trim().toLowerCase();
   }
 
   @override
@@ -137,7 +75,10 @@ class ProjectRelated extends StatelessWidget {
                     width: cardWidth,
                     child: _RelatedProjectCard(
                       project: project,
-                      score: _calculateScore(project),
+                      score: ProjectCatalogService.relatedScore(
+                        currentProject,
+                        project,
+                      ),
                     ),
                   );
                 }).toList(),
@@ -183,10 +124,7 @@ class _RelatedProjectCardState extends State<_RelatedProjectCard> {
 
     _isNavigating = true;
 
-    final targetRoute = AppRoutes.projectDetail.replaceFirst(
-      ':slug',
-      widget.project.slug,
-    );
+    final targetRoute = AppRoutes.projectDetailFor(widget.project.slug);
 
     if (Get.isRegistered<ProjectDetailController>()) {
       await Get.delete<ProjectDetailController>(force: true);
@@ -324,6 +262,8 @@ class _ProjectThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final imagePath = ProjectAssetService.thumbnail(project);
+
     return AspectRatio(
       aspectRatio: 16 / 9,
       child: AnimatedContainer(
@@ -346,7 +286,7 @@ class _ProjectThumbnail extends StatelessWidget {
                 ]
               : const [],
         ),
-        child: project.thumbnail.trim().isEmpty
+        child: imagePath.isEmpty
             ? const Center(
                 child: Icon(
                   Icons.dashboard_customize_rounded,
@@ -357,7 +297,7 @@ class _ProjectThumbnail extends StatelessWidget {
             : ClipRRect(
                 borderRadius: BorderRadius.circular(AppRadius.lg),
                 child: Image.asset(
-                  project.thumbnail,
+                  imagePath,
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) {
                     return const Center(
@@ -440,11 +380,4 @@ class _RelevanceBadge extends StatelessWidget {
       ),
     );
   }
-}
-
-class _ScoredProject {
-  final ProjectModel project;
-  final int score;
-
-  const _ScoredProject({required this.project, required this.score});
 }

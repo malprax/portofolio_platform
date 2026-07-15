@@ -8,8 +8,6 @@
   "category": "Spatial Technology",
   "status": "In Development",
   "year": 2026,
-  "thumbnail": "",
-  "gallery": [],
   "technologies": [
     "Flutter",
     "GetX",
@@ -35,7 +33,6 @@
   "solution": "Kavela provides an interactive canvas engine that allows users to visualize, select, manage, and update spatial objects directly from a dynamic digital layout.",
   "result": "The platform creates a reusable foundation for property maps, exhibition layouts, seat booking, and other spatial applications without rebuilding the interaction engine for every project.",
   "architectureDescription": "Flutter presentation layer uses GetX controllers, repository abstraction, and PocketBase data providers. The interactive canvas engine is separated from business modules so it can be reused across multiple spatial products.",
-  "architectureImage": null,
   "timeline": [
     {
       "period": "Phase 1",

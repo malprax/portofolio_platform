@@ -35,10 +35,6 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> refreshProjects() async {
-    await loadProjects();
-  }
-
   List<ProjectModel> get featuredProjects {
     return projects.where((project) => project.featured).toList();
   }
@@ -50,20 +46,6 @@ class HomeController extends GetxController {
     return result.take(6).toList();
   }
 
-  List<ProjectModel> get researchProjects {
-    return projects.where((project) {
-      final category = project.category.toLowerCase();
-      final technologies = project.technologies
-          .map((technology) => technology.toLowerCase())
-          .toList();
-
-      return category.contains('research') ||
-          category.contains('robotics') ||
-          technologies.contains('research') ||
-          technologies.contains('simulation');
-    }).toList();
-  }
-
   List<ProjectModel> get currentWorkProjects {
     final featured = featuredProjects;
 
@@ -72,15 +54,5 @@ class HomeController extends GetxController {
     }
 
     return latestProjects.take(3).toList();
-  }
-
-  ProjectModel? findProjectBySlug(String slug) {
-    for (final project in projects) {
-      if (project.slug == slug) {
-        return project;
-      }
-    }
-
-    return null;
   }
 }

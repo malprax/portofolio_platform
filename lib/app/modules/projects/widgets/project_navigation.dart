@@ -128,10 +128,7 @@ class _NavigationCardState extends State<_NavigationCard> {
         curve: Curves.easeOut,
         child: AppCard(
           onTap: () {
-            final targetRoute = AppRoutes.projectDetail.replaceFirst(
-              ':slug',
-              project.slug,
-            );
+            final targetRoute = AppRoutes.projectDetailFor(project.slug);
 
             Get.offAllNamed(targetRoute);
           },

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/services/url_launcher_service.dart';
+import '../../../core/services/project_catalog_service.dart';
 import '../../../data/models/project_model.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/layouts/page_section.dart';
@@ -46,37 +47,15 @@ class _ProjectsViewState extends State<ProjectsView> {
   }
 
   List<String> _buildCategories(List<ProjectModel> projects) {
-    final categories =
-        projects
-            .map((project) => project.category.trim())
-            .where((category) => category.isNotEmpty)
-            .toSet()
-            .toList()
-          ..sort();
-
-    return ['All', ...categories];
+    return ProjectCatalogService.categories(projects);
   }
 
   List<ProjectModel> _filterProjects(List<ProjectModel> projects) {
-    final normalizedQuery = searchQuery.trim().toLowerCase();
-
-    return projects.where((project) {
-      final matchesCategory =
-          selectedCategory == 'All' || project.category == selectedCategory;
-
-      final matchesSearch =
-          normalizedQuery.isEmpty ||
-          project.title.toLowerCase().contains(normalizedQuery) ||
-          project.subtitle.toLowerCase().contains(normalizedQuery) ||
-          project.shortDescription.toLowerCase().contains(normalizedQuery) ||
-          project.category.toLowerCase().contains(normalizedQuery) ||
-          project.status.toLowerCase().contains(normalizedQuery) ||
-          project.technologies.any(
-            (technology) => technology.toLowerCase().contains(normalizedQuery),
-          );
-
-      return matchesCategory && matchesSearch;
-    }).toList();
+    return ProjectCatalogService.filter(
+      projects: projects,
+      query: searchQuery,
+      category: selectedCategory,
+    );
   }
 
   void _handleSearchChanged(String value) {
@@ -101,7 +80,7 @@ class _ProjectsViewState extends State<ProjectsView> {
   }
 
   Future<void> _openProject(ProjectModel project) async {
-    final route = AppRoutes.projectDetail.replaceFirst(':slug', project.slug);
+    final route = AppRoutes.projectDetailFor(project.slug);
 
     if (Get.isRegistered<ProjectDetailController>()) {
       await Get.delete<ProjectDetailController>(force: true);

@@ -8,8 +8,6 @@
   "category": "Retail Management",
   "status": "Production Ready",
   "year": 2026,
-  "thumbnail": "",
-  "gallery": [],
   "technologies": [
     "Flutter",
     "GetX",
@@ -35,7 +33,6 @@
   "solution": "The system combines cashier operations, product management, stock tracking, reporting, and receipt printing in one Flutter application.",
   "result": "Retail operators gain faster transaction processing, clearer stock visibility, and reusable digital reporting without requiring expensive enterprise infrastructure.",
   "architectureDescription": "The application uses Flutter and GetX with repository-based data access. Firebase services support authentication and data storage, while PDF and Bluetooth modules handle reporting and receipt printing.",
-  "architectureImage": null,
   "timeline": [
     {
       "period": "Phase 1",

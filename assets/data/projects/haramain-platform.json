@@ -8,8 +8,6 @@
   "category": "Travel SaaS",
   "status": "MVP",
   "year": 2026,
-  "thumbnail": "",
-  "gallery": [],
   "technologies": [
     "Flutter",
     "GetX",
@@ -36,7 +34,6 @@
   "solution": "Haramain Platform centralizes operational data in a white-label system with real-time seat synchronization, structured package management, and role-based dashboards.",
   "result": "The platform reduces duplicate booking risk, improves operational visibility, and provides a reusable SaaS foundation for multiple travel agencies.",
   "architectureDescription": "The application uses Flutter and GetX for presentation and state management, repository abstraction for data access, and PocketBase for backend services and realtime synchronization.",
-  "architectureImage": null,
   "timeline": [
     {
       "period": "Phase 1",

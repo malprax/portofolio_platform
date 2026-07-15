@@ -1,7 +1,3 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart';
-
 import '../../data/models/project_model.dart';
 
 class ProjectAssetService {
@@ -13,91 +9,44 @@ class ProjectAssetService {
     return '$_projectRoot/${project.slug}';
   }
 
-  static String assetMetadataPath(ProjectModel project) {
-    return '${projectDirectory(project)}/project_assets.json';
-  }
-
-  static Future<ProjectAssets> loadAssets(ProjectModel project) async {
-    final metadataPath = assetMetadataPath(project);
-
-    try {
-      final rawJson = await rootBundle.loadString(metadataPath);
-      final decodedJson = jsonDecode(rawJson);
-
-      if (decodedJson is! Map) {
-        return project.assets;
-      }
-
-      return ProjectAssets.fromJson(Map<String, dynamic>.from(decodedJson));
-    } catch (_) {
-      return project.assets;
-    }
-  }
-
-  static String thumbnail(ProjectModel project, {ProjectAssets? assets}) {
-    final source = assets ?? project.assets;
-    final filename = source.thumbnail.trim();
+  static String thumbnail(ProjectModel project) {
+    final filename = project.assets.thumbnail.trim();
 
     if (filename.isNotEmpty) {
       return _resolveProjectAsset(project: project, filename: filename);
-    }
-
-    final legacyPath = project.thumbnail.trim();
-
-    if (legacyPath.isNotEmpty) {
-      return legacyPath;
     }
 
     return '';
   }
 
-  static String hero(ProjectModel project, {ProjectAssets? assets}) {
-    final source = assets ?? project.assets;
-    final filename = source.hero.trim();
+  static String hero(ProjectModel project) {
+    final filename = project.assets.hero.trim();
 
     if (filename.isNotEmpty) {
       return _resolveProjectAsset(project: project, filename: filename);
     }
 
-    return thumbnail(project, assets: source);
+    return thumbnail(project);
   }
 
-  static String architecture(ProjectModel project, {ProjectAssets? assets}) {
-    final source = assets ?? project.assets;
-    final filename = source.architecture.trim();
+  static String architecture(ProjectModel project) {
+    final filename = project.assets.architecture.trim();
 
     if (filename.isNotEmpty) {
       return _resolveProjectAsset(project: project, filename: filename);
-    }
-
-    final legacyPath = project.architectureImage?.trim() ?? '';
-
-    if (legacyPath.isNotEmpty) {
-      return legacyPath;
     }
 
     return '';
   }
 
-  static List<String> gallery(ProjectModel project, {ProjectAssets? assets}) {
-    final source = assets ?? project.assets;
-
-    final metadataGallery = source.gallery
+  static List<String> gallery(ProjectModel project) {
+    return project.assets.gallery
         .map((filename) => filename.trim())
         .where((filename) => filename.isNotEmpty)
         .map(
           (filename) =>
               _resolveProjectAsset(project: project, filename: filename),
         )
-        .toList(growable: false);
-
-    if (metadataGallery.isNotEmpty) {
-      return metadataGallery;
-    }
-
-    return project.gallery
-        .map((path) => path.trim())
-        .where((path) => path.isNotEmpty)
         .toList(growable: false);
   }
 

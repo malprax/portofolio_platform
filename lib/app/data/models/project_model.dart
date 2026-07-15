@@ -24,29 +24,6 @@ class ProjectAssets {
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'thumbnail': thumbnail,
-      'hero': hero,
-      'architecture': architecture,
-      'gallery': gallery,
-    };
-  }
-
-  ProjectAssets copyWith({
-    String? thumbnail,
-    String? hero,
-    String? architecture,
-    List<String>? gallery,
-  }) {
-    return ProjectAssets(
-      thumbnail: thumbnail ?? this.thumbnail,
-      hero: hero ?? this.hero,
-      architecture: architecture ?? this.architecture,
-      gallery: gallery ?? this.gallery,
-    );
-  }
-
   static List<String> _parseStringList(dynamic value) {
     if (value is! List) {
       return const [];
@@ -73,10 +50,6 @@ class ProjectModel {
   final String status;
   final int year;
 
-  // Legacy fields retained temporarily during asset migration.
-  final String thumbnail;
-  final List<String> gallery;
-
   final List<String> technologies;
   final List<String> platforms;
   final List<String> features;
@@ -90,9 +63,6 @@ class ProjectModel {
   final List<String> lessonsLearned;
 
   final String architectureDescription;
-
-  // Legacy field retained temporarily during asset migration.
-  final String? architectureImage;
 
   final List<ProjectTimelineItem> timeline;
   final ProjectStatistics statistics;
@@ -115,8 +85,6 @@ class ProjectModel {
     this.client = '',
     required this.status,
     required this.year,
-    this.thumbnail = '',
-    this.gallery = const [],
     this.technologies = const [],
     this.platforms = const [],
     this.features = const [],
@@ -127,7 +95,6 @@ class ProjectModel {
     this.challenges = const [],
     this.lessonsLearned = const [],
     required this.architectureDescription,
-    this.architectureImage,
     this.timeline = const [],
     this.statistics = const ProjectStatistics(),
     this.githubUrl,
@@ -149,8 +116,6 @@ class ProjectModel {
       client: json['client']?.toString().trim() ?? '',
       status: json['status']?.toString().trim() ?? '',
       year: _parseInt(json['year']),
-      thumbnail: json['thumbnail']?.toString().trim() ?? '',
-      gallery: _parseStringList(json['gallery']),
       technologies: _parseStringList(json['technologies']),
       platforms: _parseStringList(json['platforms']),
       features: _parseStringList(json['features']),
@@ -162,115 +127,12 @@ class ProjectModel {
       lessonsLearned: _parseStringList(json['lessonsLearned']),
       architectureDescription:
           json['architectureDescription']?.toString().trim() ?? '',
-      architectureImage: _parseNullableString(json['architectureImage']),
       timeline: _parseTimeline(json['timeline']),
       statistics: ProjectStatistics.fromJson(_parseMap(json['statistics'])),
       githubUrl: _parseNullableString(json['githubUrl']),
       demoUrl: _parseNullableString(json['demoUrl']),
       featured: json['featured'] == true,
       assets: ProjectAssets.fromJson(_parseNullableMap(json['assets'])),
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'slug': slug,
-      'title': title,
-      'subtitle': subtitle,
-      'shortDescription': shortDescription,
-      'description': description,
-      'category': category,
-      'type': type,
-      'client': client,
-      'status': status,
-      'year': year,
-      'thumbnail': thumbnail,
-      'gallery': gallery,
-      'technologies': technologies,
-      'platforms': platforms,
-      'features': features,
-      'problem': problem,
-      'solution': solution,
-      'result': result,
-      'myRole': myRole,
-      'challenges': challenges,
-      'lessonsLearned': lessonsLearned,
-      'architectureDescription': architectureDescription,
-      'architectureImage': architectureImage,
-      'timeline': timeline.map((item) => item.toJson()).toList(),
-      'statistics': statistics.toJson(),
-      'githubUrl': githubUrl,
-      'demoUrl': demoUrl,
-      'featured': featured,
-      'assets': assets.toJson(),
-    };
-  }
-
-  ProjectModel copyWith({
-    String? id,
-    String? slug,
-    String? title,
-    String? subtitle,
-    String? shortDescription,
-    String? description,
-    String? category,
-    String? type,
-    String? client,
-    String? status,
-    int? year,
-    String? thumbnail,
-    List<String>? gallery,
-    List<String>? technologies,
-    List<String>? platforms,
-    List<String>? features,
-    String? problem,
-    String? solution,
-    String? result,
-    List<String>? myRole,
-    List<String>? challenges,
-    List<String>? lessonsLearned,
-    String? architectureDescription,
-    String? architectureImage,
-    List<ProjectTimelineItem>? timeline,
-    ProjectStatistics? statistics,
-    String? githubUrl,
-    String? demoUrl,
-    bool? featured,
-    ProjectAssets? assets,
-  }) {
-    return ProjectModel(
-      id: id ?? this.id,
-      slug: slug ?? this.slug,
-      title: title ?? this.title,
-      subtitle: subtitle ?? this.subtitle,
-      shortDescription: shortDescription ?? this.shortDescription,
-      description: description ?? this.description,
-      category: category ?? this.category,
-      type: type ?? this.type,
-      client: client ?? this.client,
-      status: status ?? this.status,
-      year: year ?? this.year,
-      thumbnail: thumbnail ?? this.thumbnail,
-      gallery: gallery ?? this.gallery,
-      technologies: technologies ?? this.technologies,
-      platforms: platforms ?? this.platforms,
-      features: features ?? this.features,
-      problem: problem ?? this.problem,
-      solution: solution ?? this.solution,
-      result: result ?? this.result,
-      myRole: myRole ?? this.myRole,
-      challenges: challenges ?? this.challenges,
-      lessonsLearned: lessonsLearned ?? this.lessonsLearned,
-      architectureDescription:
-          architectureDescription ?? this.architectureDescription,
-      architectureImage: architectureImage ?? this.architectureImage,
-      timeline: timeline ?? this.timeline,
-      statistics: statistics ?? this.statistics,
-      githubUrl: githubUrl ?? this.githubUrl,
-      demoUrl: demoUrl ?? this.demoUrl,
-      featured: featured ?? this.featured,
-      assets: assets ?? this.assets,
     );
   }
 
@@ -370,22 +232,6 @@ class ProjectTimelineItem {
       description: json['description']?.toString().trim() ?? '',
     );
   }
-
-  Map<String, dynamic> toJson() {
-    return {'period': period, 'title': title, 'description': description};
-  }
-
-  ProjectTimelineItem copyWith({
-    String? period,
-    String? title,
-    String? description,
-  }) {
-    return ProjectTimelineItem(
-      period: period ?? this.period,
-      title: title ?? this.title,
-      description: description ?? this.description,
-    );
-  }
 }
 
 class ProjectStatistics {
@@ -413,35 +259,6 @@ class ProjectStatistics {
       screens: _parseInt(json['screens']),
       linesOfCode: _parseInt(json['linesOfCode']),
       contributors: _parseInt(json['contributors']),
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'duration': duration,
-      'version': version,
-      'modules': modules,
-      'screens': screens,
-      'linesOfCode': linesOfCode,
-      'contributors': contributors,
-    };
-  }
-
-  ProjectStatistics copyWith({
-    String? duration,
-    String? version,
-    int? modules,
-    int? screens,
-    int? linesOfCode,
-    int? contributors,
-  }) {
-    return ProjectStatistics(
-      duration: duration ?? this.duration,
-      version: version ?? this.version,
-      modules: modules ?? this.modules,
-      screens: screens ?? this.screens,
-      linesOfCode: linesOfCode ?? this.linesOfCode,
-      contributors: contributors ?? this.contributors,
     );
   }
 

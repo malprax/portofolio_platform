@@ -129,3 +129,22 @@ Portfolio Platform
 ⬜ Technology Engine
 
 ⬜ Auto Discovery Project
+
+
+Complete search by adding platforms and features, with unit/widget tests for all nine fields.
+Convert HeroShowcase to consume HomeController.currentWorkProjects; remove manually supplied project slugs and content.
+Make featured and related previews use ProjectAssetService.thumbnail() instead of legacy project.thumbnail.
+Decide on the architecture behavior:add real assets.architecture images, or
+render an explicit architecture placeholder when the field is empty.
+
+Replace the duplicated dummy images with project-specific thumbnail, hero, and gallery assets.
+Choose one asset metadata source. Prefer embedded assets in each main project JSON, then remove the stale standalone project_assets.json loading path.
+Remove legacy thumbnail, gallery, and architectureImage only after every UI consumer uses ProjectAssets.
+Remove .bak files and confirmed dead code.
+Add integration/widget coverage for:exactly five loaded projects;
+dynamic categories;
+all search fields;
+correct slug navigation;
+featured selection;
+related-project exclusion/scoring;
+thumbnail, hero, gallery, and architecture fallback behavior.

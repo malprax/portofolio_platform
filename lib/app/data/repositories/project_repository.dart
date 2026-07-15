@@ -11,20 +11,4 @@ class ProjectRepository {
 
     return records.map(ProjectModel.fromJson).toList();
   }
-
-  Future<ProjectModel?> getProjectBySlug(String slug) async {
-    final projects = await getProjects();
-
-    try {
-      return projects.firstWhere((project) => project.slug == slug);
-    } catch (_) {
-      return null;
-    }
-  }
-
-  Future<List<ProjectModel>> getFeaturedProjects() async {
-    final projects = await getProjects();
-
-    return projects.where((project) => project.featured).toList();
-  }
 }

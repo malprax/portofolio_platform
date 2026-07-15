@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../data/models/project_model.dart';
+import '../../../core/services/project_asset_service.dart';
 import '../../../shared/layouts/page_section.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/app_chip.dart';
@@ -14,6 +15,8 @@ class ProjectTechnology extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final architecturePath = ProjectAssetService.architecture(project);
+
     return PageSection(
       child: AppCard(
         padding: const EdgeInsets.all(AppSpacing.xxl),
@@ -67,10 +70,8 @@ class ProjectTechnology extends StatelessWidget {
                     .toList(),
               ),
             ],
-            if (project.architectureImage != null) ...[
-              const SizedBox(height: AppSpacing.xxl),
-              _ArchitecturePreview(imagePath: project.architectureImage!),
-            ],
+            const SizedBox(height: AppSpacing.xxl),
+            _ArchitecturePreview(imagePath: architecturePath),
           ],
         ),
       ),
@@ -109,31 +110,42 @@ class _ArchitecturePreview extends StatelessWidget {
       aspectRatio: 16 / 9,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
-        child: Image.asset(
-          imagePath,
-          fit: BoxFit.contain,
-          errorBuilder: (_, _, _) {
-            return Container(
-              color: AppColors.surfaceSoft,
-              alignment: Alignment.center,
-              child: const Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.account_tree_outlined,
-                    size: 56,
-                    color: AppColors.textHint,
-                  ),
-                  SizedBox(height: AppSpacing.md),
-                  Text(
-                    'Architecture image unavailable',
-                    style: TextStyle(color: AppColors.textHint),
-                  ),
-                ],
+        child: imagePath.isEmpty
+            ? const _ArchitecturePlaceholder()
+            : Image.asset(
+                imagePath,
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) {
+                  return const _ArchitecturePlaceholder();
+                },
               ),
-            );
-          },
-        ),
+      ),
+    );
+  }
+}
+
+class _ArchitecturePlaceholder extends StatelessWidget {
+  const _ArchitecturePlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: AppColors.surfaceSoft,
+      alignment: Alignment.center,
+      child: const Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.account_tree_outlined,
+            size: 56,
+            color: AppColors.textHint,
+          ),
+          SizedBox(height: AppSpacing.md),
+          Text(
+            'Architecture diagram coming soon',
+            style: TextStyle(color: AppColors.textHint),
+          ),
+        ],
       ),
     );
   }

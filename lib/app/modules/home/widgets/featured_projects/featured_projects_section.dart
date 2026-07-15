@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../data/models/project_model.dart';
+import '../../../../core/services/project_asset_service.dart';
 import '../../../../routes/app_routes.dart';
 import '../../../../shared/layouts/page_section.dart';
 import '../../../../shared/widgets/app_button.dart';
@@ -117,10 +118,7 @@ class _FeaturedProjectCardState extends State<_FeaturedProjectCard> {
   bool _hovered = false;
 
   void _openProject() {
-    final route = AppRoutes.projectDetail.replaceFirst(
-      ':slug',
-      widget.project.slug,
-    );
+    final route = AppRoutes.projectDetailFor(widget.project.slug);
 
     Get.toNamed(route);
   }
@@ -252,6 +250,8 @@ class _ProjectPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final imagePath = ProjectAssetService.thumbnail(project);
+
     return AspectRatio(
       aspectRatio: 16 / 9,
       child: AnimatedContainer(
@@ -274,7 +274,7 @@ class _ProjectPreview extends StatelessWidget {
                 ]
               : const [],
         ),
-        child: project.thumbnail.trim().isEmpty
+        child: imagePath.isEmpty
             ? const Center(
                 child: Icon(
                   Icons.dashboard_customize_rounded,
@@ -285,7 +285,7 @@ class _ProjectPreview extends StatelessWidget {
             : ClipRRect(
                 borderRadius: BorderRadius.circular(AppRadius.lg),
                 child: Image.asset(
-                  project.thumbnail,
+                  imagePath,
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) {
                     return const Center(
