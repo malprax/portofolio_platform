@@ -11,7 +11,7 @@ class SiteConfig {
   /// Override for production builds with `--dart-define=SITE_BASE_URL=...`.
   static const baseUrl = String.fromEnvironment(
     'SITE_BASE_URL',
-    defaultValue: 'https://malprax.com',
+    defaultValue: 'https://auliasabril.com',
   );
   static const openGraphImagePath = '/icons/Icon-512.png';
   static const email = 'kingmalprax@gmail.com';
@@ -22,7 +22,7 @@ class SiteConfig {
   static const googleScholar =
       'https://scholar.google.com/scholar?q=Aulia+Sabril';
   static const companyName = 'Malprax';
-  static const companyWebsite = 'https://malprax.com';
+  static const companyWebsite = 'https://auliasabril.com';
   static const careerStartYear = 2012;
 
   static const analyticsEnabled = bool.fromEnvironment('ANALYTICS_ENABLED');

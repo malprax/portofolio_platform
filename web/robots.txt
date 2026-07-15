@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://malprax.com/sitemap.xml
+Sitemap: https://auliasabril.com/sitemap.xml

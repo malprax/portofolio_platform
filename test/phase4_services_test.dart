@@ -124,7 +124,7 @@ void main() {
       expect(find.text('Please enter your name.'), findsOneWidget);
 
       controller.nameController.text = 'Aulia';
-      controller.emailController.text = 'aulia@example.com';
+      controller.emailController.text = 'contact@auliasabril.com';
       controller.subjectController.text = 'Project';
       controller.messageController.text = 'Hello';
       final first = controller.submit();
@@ -144,7 +144,7 @@ void main() {
     expect(controller.validateName(''), isNotNull);
     expect(controller.validateName('Aulia'), isNull);
     expect(controller.validateEmail('invalid'), isNotNull);
-    expect(controller.validateEmail('aulia@example.com'), isNull);
+    expect(controller.validateEmail('contact@auliasabril.com'), isNull);
     expect(controller.validateRequired('  '), isNotNull);
     controller.onClose();
   });
@@ -162,7 +162,7 @@ void main() {
 
 const _message = ContactMessage(
   name: 'Aulia',
-  email: 'aulia@example.com',
+  email: 'contact@auliasabril.com',
   subject: 'Project',
   message: 'Hello',
 );

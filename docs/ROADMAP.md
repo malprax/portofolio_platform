@@ -26,7 +26,7 @@ Completed account-independent scope:
 
 External activation remaining (does not invalidate Phase 4 implementation):
 
-- confirm the production domain and regenerate static canonical/robots/sitemap values if it differs from `https://malprax.com`;
+- validate canonical, robots, sitemap, and social previews on `https://auliasabril.com` after upload;
 - choose and implement an `AnalyticsAdapter`, then enable analytics;
 - optionally choose a form backend and implement `ContactEndpointAdapter`;
 - supply real phone/WhatsApp values only when they should be public.

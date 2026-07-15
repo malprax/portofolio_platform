@@ -46,3 +46,4 @@ app.*.map.json
 backup/
 .backup/
 build/
+releases/

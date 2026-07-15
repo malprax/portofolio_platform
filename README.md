@@ -15,13 +15,13 @@ Production configuration uses compile-time defines. Values that are not configur
 
 ```bash
 flutter build web --release \
-  --dart-define=SITE_BASE_URL=https://example.com \
+  --dart-define=SITE_BASE_URL=https://auliasabril.com \
   --dart-define=ANALYTICS_ENABLED=false \
   --dart-define=CONTACT_PHONE=628123456789 \
   --dart-define=CONTACT_WHATSAPP=628123456789
 ```
 
-`SITE_BASE_URL` defaults to `https://malprax.com`. Confirm that domain before Phase 5. Do not put provider secrets in `--dart-define`: Flutter Web values are public. Analytics and a direct contact endpoint intentionally require a selected provider/adapter; until then analytics is disabled and the form opens a prefilled email client without claiming that a message was sent.
+`SITE_BASE_URL` defaults to the confirmed production domain `https://auliasabril.com`. Do not put provider secrets in `--dart-define`: Flutter Web values are public. Analytics and a direct contact endpoint intentionally require a selected provider/adapter; until then analytics is disabled and the form opens a prefilled email client without claiming that a message was sent.
 
 ## Roadmap status
 
