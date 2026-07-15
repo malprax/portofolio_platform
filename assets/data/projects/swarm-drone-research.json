@@ -67,9 +67,34 @@
   "demoUrl": null,
   "featured": true,
   "assets": {
-    "thumbnail": "thumbnail.webp",
-    "hero": "hero.webp",
-    "architecture": "architecture.webp",
-    "gallery": []
-  }
+    "thumbnail": "thumbnail.png",
+    "hero": "hero.png",
+    "architecture": "",
+    "gallery": [
+      "gallery/01_dashboard.png",
+      "gallery/02_package.png",
+      "gallery/03_booking.png"
+    ]
+  },
+  "type": "Robotics Research",
+  "client": "Academic Research",
+  "myRole": [
+    "Research concept development",
+    "Simulation architecture and implementation",
+    "Python and multi-agent system development",
+    "Communication and coordination experiment design",
+    "Data analysis and scientific writing"
+  ],
+  "challenges": [
+    "Coordinating multiple autonomous agents in an indoor search scenario",
+    "Maintaining communication resilience during leader and member interaction",
+    "Capturing reliable position, velocity, and acceleration time-history data",
+    "Connecting simulation findings with future hardware experiments"
+  ],
+  "lessonsLearned": [
+    "Multi-agent resilience depends on both coordination logic and communication reliability",
+    "Simulation provides an effective environment for validating complex mission behavior",
+    "Time-history analysis helps reveal system behavior that summary metrics may hide",
+    "Research software benefits greatly from reproducible experiments and structured logging"
+  ]
 }

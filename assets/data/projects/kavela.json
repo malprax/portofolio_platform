@@ -65,9 +65,34 @@
   "demoUrl": null,
   "featured": true,
   "assets": {
-    "thumbnail": "thumbnail.webp",
-    "hero": "hero.webp",
-    "architecture": "architecture.webp",
-    "gallery": []
-  }
+    "thumbnail": "thumbnail.png",
+    "hero": "hero.png",
+    "architecture": "",
+    "gallery": [
+      "gallery/01_dashboard.png",
+      "gallery/02_package.png",
+      "gallery/03_booking.png"
+    ]
+  },
+  "type": "Spatial Technology Platform",
+  "client": "Internal Product",
+  "myRole": [
+    "Product concept and platform architecture",
+    "Flutter application development",
+    "Interactive canvas and spatial interaction design",
+    "Backend integration planning",
+    "Reusable spatial module development"
+  ],
+  "challenges": [
+    "Creating a flexible interaction model for different spatial use cases",
+    "Supporting selection, movement, scaling, and visualization of spatial objects",
+    "Keeping the canvas engine independent from individual business modules",
+    "Designing an interface that remains usable across web and mobile platforms"
+  ],
+  "lessonsLearned": [
+    "Reusable interaction engines should remain separate from product-specific business rules",
+    "Spatial applications require strong attention to performance and interaction consistency",
+    "A flexible foundation can support property, exhibition, seating, and tenant use cases",
+    "Clear module boundaries reduce the cost of developing future spatial products"
+  ]
 }

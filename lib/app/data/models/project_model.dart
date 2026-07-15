@@ -68,10 +68,12 @@ class ProjectModel {
   final String description;
 
   final String category;
+  final String type;
+  final String client;
   final String status;
   final int year;
 
-  // Legacy fields retained temporarily during the asset migration.
+  // Legacy fields retained temporarily during asset migration.
   final String thumbnail;
   final List<String> gallery;
 
@@ -83,9 +85,13 @@ class ProjectModel {
   final String solution;
   final String result;
 
+  final List<String> myRole;
+  final List<String> challenges;
+  final List<String> lessonsLearned;
+
   final String architectureDescription;
 
-  // Legacy field retained temporarily during the asset migration.
+  // Legacy field retained temporarily during asset migration.
   final String? architectureImage;
 
   final List<ProjectTimelineItem> timeline;
@@ -105,6 +111,8 @@ class ProjectModel {
     required this.shortDescription,
     required this.description,
     required this.category,
+    this.type = '',
+    this.client = '',
     required this.status,
     required this.year,
     this.thumbnail = '',
@@ -115,6 +123,9 @@ class ProjectModel {
     required this.problem,
     required this.solution,
     required this.result,
+    this.myRole = const [],
+    this.challenges = const [],
+    this.lessonsLearned = const [],
     required this.architectureDescription,
     this.architectureImage,
     this.timeline = const [],
@@ -134,6 +145,8 @@ class ProjectModel {
       shortDescription: json['shortDescription']?.toString().trim() ?? '',
       description: json['description']?.toString().trim() ?? '',
       category: json['category']?.toString().trim() ?? '',
+      type: json['type']?.toString().trim() ?? '',
+      client: json['client']?.toString().trim() ?? '',
       status: json['status']?.toString().trim() ?? '',
       year: _parseInt(json['year']),
       thumbnail: json['thumbnail']?.toString().trim() ?? '',
@@ -144,6 +157,9 @@ class ProjectModel {
       problem: json['problem']?.toString().trim() ?? '',
       solution: json['solution']?.toString().trim() ?? '',
       result: json['result']?.toString().trim() ?? '',
+      myRole: _parseStringList(json['myRole']),
+      challenges: _parseStringList(json['challenges']),
+      lessonsLearned: _parseStringList(json['lessonsLearned']),
       architectureDescription:
           json['architectureDescription']?.toString().trim() ?? '',
       architectureImage: _parseNullableString(json['architectureImage']),
@@ -165,6 +181,8 @@ class ProjectModel {
       'shortDescription': shortDescription,
       'description': description,
       'category': category,
+      'type': type,
+      'client': client,
       'status': status,
       'year': year,
       'thumbnail': thumbnail,
@@ -175,6 +193,9 @@ class ProjectModel {
       'problem': problem,
       'solution': solution,
       'result': result,
+      'myRole': myRole,
+      'challenges': challenges,
+      'lessonsLearned': lessonsLearned,
       'architectureDescription': architectureDescription,
       'architectureImage': architectureImage,
       'timeline': timeline.map((item) => item.toJson()).toList(),
@@ -194,6 +215,8 @@ class ProjectModel {
     String? shortDescription,
     String? description,
     String? category,
+    String? type,
+    String? client,
     String? status,
     int? year,
     String? thumbnail,
@@ -204,6 +227,9 @@ class ProjectModel {
     String? problem,
     String? solution,
     String? result,
+    List<String>? myRole,
+    List<String>? challenges,
+    List<String>? lessonsLearned,
     String? architectureDescription,
     String? architectureImage,
     List<ProjectTimelineItem>? timeline,
@@ -221,6 +247,8 @@ class ProjectModel {
       shortDescription: shortDescription ?? this.shortDescription,
       description: description ?? this.description,
       category: category ?? this.category,
+      type: type ?? this.type,
+      client: client ?? this.client,
       status: status ?? this.status,
       year: year ?? this.year,
       thumbnail: thumbnail ?? this.thumbnail,
@@ -231,6 +259,9 @@ class ProjectModel {
       problem: problem ?? this.problem,
       solution: solution ?? this.solution,
       result: result ?? this.result,
+      myRole: myRole ?? this.myRole,
+      challenges: challenges ?? this.challenges,
+      lessonsLearned: lessonsLearned ?? this.lessonsLearned,
       architectureDescription:
           architectureDescription ?? this.architectureDescription,
       architectureImage: architectureImage ?? this.architectureImage,
@@ -241,6 +272,16 @@ class ProjectModel {
       featured: featured ?? this.featured,
       assets: assets ?? this.assets,
     );
+  }
+
+  bool get hasExperienceContent {
+    return myRole.isNotEmpty ||
+        challenges.isNotEmpty ||
+        lessonsLearned.isNotEmpty;
+  }
+
+  bool get hasExternalLinks {
+    return githubUrl != null || demoUrl != null;
   }
 
   static int _parseInt(dynamic value) {

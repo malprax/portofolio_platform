@@ -1,6 +1,10 @@
 {
-  "thumbnail": "thumbnail.webp",
-  "hero": "hero.webp",
-  "architecture": "architecture.webp",
-  "gallery": []
+  "thumbnail": "thumbnail.png",
+  "hero": "hero.png",
+  "architecture": "",
+  "gallery": [
+    "gallery/01_dashboard.png",
+    "gallery/02_package.png",
+    "gallery/03_booking.png"
+  ]
 }

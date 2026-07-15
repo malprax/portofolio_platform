@@ -104,3 +104,28 @@ OpenGraph
 ⬜ Phase 5
 Deployment
 GitHub Pages / Firebase Hosting / Vercel
+
+
+Portfolio Platform
+
+✅ UI
+
+✅ Responsive
+
+✅ Detail Project
+
+✅ JSON
+
+⬜ Dynamic Repository
+
+⬜ Search Engine
+
+⬜ Filter Engine
+
+⬜ Featured Engine
+
+⬜ Statistics Engine
+
+⬜ Technology Engine
+
+⬜ Auto Discovery Project

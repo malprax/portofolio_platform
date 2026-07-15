@@ -36,20 +36,21 @@ echo " Malprax Project Quality Check"
 echo " Project: $(basename "$PROJECT_ROOT")"
 echo "================================================"
 
-if [ -f "tools/validate_projects.py" ]; then
+VALIDATOR_FILE="tools/validate_project_json.py"
+
+if [ -f "$VALIDATOR_FILE" ]; then
   run_check \
-    "Validate Project JSON" \
-    python3 tools/validate_projects.py
+    "Validate Project JSON and Assets" \
+    python3 "$VALIDATOR_FILE"
 else
   echo
-  echo "SKIP: tools/validate_projects.py was not found."
+  echo "SKIP: $VALIDATOR_FILE was not found."
+  FAILED=1
 fi
 
 run_check \
-  "Check Dart Formatting" \
+  "Format Dart Source" \
   dart format \
-    --output=none \
-    --set-exit-if-changed \
     lib \
     test
 

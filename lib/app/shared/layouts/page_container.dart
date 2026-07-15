@@ -5,10 +5,7 @@ import '../../core/helpers/responsive_helper.dart';
 class PageContainer extends StatelessWidget {
   final Widget child;
 
-  const PageContainer({
-    super.key,
-    required this.child,
-  });
+  const PageContainer({super.key, required this.child});
 
   static const double maxWidth = 1280;
 

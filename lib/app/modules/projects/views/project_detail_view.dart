@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:portofolio_platform/app/modules/projects/widgets/project_experience_section.dart';
 
 import '../../../data/models/project_model.dart';
 import '../../../routes/app_routes.dart';
@@ -146,6 +147,7 @@ class _ProjectDetailContent extends StatelessWidget {
         ProjectGallery(project: project),
         ProjectFeatures(project: project),
         ProjectTechnology(project: project),
+        ProjectExperienceSection(project: project),
         ProjectStatisticsSection(project: project),
         ProjectTimeline(project: project),
         ProjectRelated(currentProject: project, projects: allProjects),

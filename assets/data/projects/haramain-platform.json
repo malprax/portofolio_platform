@@ -66,9 +66,34 @@
   "demoUrl": null,
   "featured": true,
   "assets": {
-    "thumbnail": "thumbnail.webp",
-    "hero": "hero.webp",
-    "architecture": "architecture.webp",
-    "gallery": []
-  }
+    "thumbnail": "thumbnail.png",
+    "hero": "hero.png",
+    "architecture": "",
+    "gallery": [
+      "gallery/01_dashboard.png",
+      "gallery/02_package.png",
+      "gallery/03_booking.png"
+    ]
+  },
+  "type": "Commercial SaaS",
+  "client": "Internal Product",
+  "myRole": [
+    "Product and system architecture",
+    "Flutter application development",
+    "Backend and data model design",
+    "UI and operational workflow design",
+    "Feature planning and technical documentation"
+  ],
+  "challenges": [
+    "Combining package, pilgrim, booking, document, family, and operational workflows in one platform",
+    "Maintaining consistent information across multiple administrative modules",
+    "Designing visual seat booking that remains simple for travel administrators",
+    "Building reusable modules for future white-label travel implementations"
+  ],
+  "lessonsLearned": [
+    "Operational systems require clear boundaries between business rules and presentation logic",
+    "Modular development makes complex travel workflows easier to extend and maintain",
+    "Visual workflows can significantly reduce the cognitive load of administrative tasks",
+    "A reusable product foundation is more valuable than building isolated features"
+  ]
 }

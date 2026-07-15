@@ -60,9 +60,17 @@ flutter:
   uses-material-design: true
 
   assets:
-
-    - assets/projects/
     - assets/data/projects/
+    - assets/projects/haramain-platform/
+    - assets/projects/haramain-platform/gallery/
+    - assets/projects/kavela/
+    - assets/projects/kavela/gallery/
+    - assets/projects/retail-pos-system/
+    - assets/projects/retail-pos-system/gallery/
+    - assets/projects/swarm-drone-research/
+    - assets/projects/swarm-drone-research/gallery/
+    - assets/projects/veripalm-carbon/
+    - assets/projects/veripalm-carbon/gallery/
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

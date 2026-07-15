@@ -65,9 +65,34 @@
   "demoUrl": null,
   "featured": true,
   "assets": {
-    "thumbnail": "thumbnail.webp",
-    "hero": "hero.webp",
-    "architecture": "architecture.webp",
-    "gallery": []
-  }
+    "thumbnail": "thumbnail.png",
+    "hero": "hero.png",
+    "architecture": "",
+    "gallery": [
+      "gallery/01_dashboard.png",
+      "gallery/02_package.png",
+      "gallery/03_booking.png"
+    ]
+  },
+  "type": "Business Management Application",
+  "client": "Small Business and UMKM",
+  "myRole": [
+    "System architecture",
+    "Flutter application development",
+    "Firebase integration",
+    "Point-of-sale workflow design",
+    "Bluetooth printing and reporting integration"
+  ],
+  "challenges": [
+    "Combining cashier, inventory, transaction, and reporting workflows in one application",
+    "Maintaining reliable receipt printing across different Android devices",
+    "Keeping stock and transaction data consistent during daily operations",
+    "Designing an interface suitable for users with different levels of technical experience"
+  ],
+  "lessonsLearned": [
+    "Retail applications must prioritize speed, clarity, and operational reliability",
+    "Hardware integrations require reliable fallback mechanisms",
+    "Simple reporting features can provide significant value to small businesses",
+    "User workflows should be optimized around frequent daily actions"
+  ]
 }

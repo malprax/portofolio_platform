@@ -61,9 +61,34 @@
   "demoUrl": null,
   "featured": false,
   "assets": {
-    "thumbnail": "thumbnail.webp",
-    "hero": "hero.webp",
-    "architecture": "architecture.webp",
-    "gallery": []
-  }
+    "thumbnail": "thumbnail.png",
+    "hero": "hero.png",
+    "architecture": "",
+    "gallery": [
+      "gallery/01_dashboard.png",
+      "gallery/02_package.png",
+      "gallery/03_booking.png"
+    ]
+  },
+  "type": "IoT Sustainability Platform",
+  "client": "Research and Plantation Operations",
+  "myRole": [
+    "Product concept and system architecture",
+    "Flutter dashboard development",
+    "IoT monitoring workflow design",
+    "Environmental data model design",
+    "Reporting and data integrity planning"
+  ],
+  "challenges": [
+    "Combining field sensor data with clear environmental monitoring dashboards",
+    "Maintaining traceability and consistency of collected carbon-related information",
+    "Designing a platform suitable for both research and operational reporting",
+    "Preparing the system for future verification and digital certification workflows"
+  ],
+  "lessonsLearned": [
+    "Environmental platforms require strong data traceability and validation",
+    "IoT data becomes more valuable when connected to clear operational context",
+    "Reporting requirements should influence the data model from the beginning",
+    "A modular monitoring foundation can support future verification and certification features"
+  ]
 }
