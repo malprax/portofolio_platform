@@ -1,11 +1,11 @@
 {
-    "name": "portofolio_platform",
-    "short_name": "portofolio_platform",
+    "name": "Aulia Sabril Portfolio",
+    "short_name": "Aulia Sabril",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#070d19",
+    "theme_color": "#070d19",
+    "description": "Software, IoT, and robotics portfolio of Aulia Sabril.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

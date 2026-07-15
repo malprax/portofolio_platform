@@ -63,13 +63,13 @@
   "demoUrl": null,
   "featured": true,
   "assets": {
-    "thumbnail": "thumbnail.png",
-    "hero": "hero.png",
-    "architecture": "",
+    "thumbnail": "thumbnail.webp",
+    "hero": "hero.webp",
+    "architecture": "architecture.webp",
     "gallery": [
-      "gallery/01_dashboard.png",
-      "gallery/02_package.png",
-      "gallery/03_booking.png"
+      "gallery/01_dashboard.webp",
+      "gallery/02_package.webp",
+      "gallery/03_booking.webp"
     ]
   },
   "type": "Commercial SaaS",

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../routes/app_routes.dart';
+import '../../../core/constants/app_links.dart';
+import '../../../core/services/url_launcher_service.dart';
 import '../../../shared/layouts/page_section.dart';
 import '../../../shared/layouts/portfolio_page.dart';
 import '../../../shared/widgets/app_button.dart';
@@ -9,20 +11,111 @@ import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/section_title.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
+import '../controllers/contact_controller.dart';
 
-class ContactView extends StatelessWidget {
+class ContactView extends GetView<ContactController> {
   const ContactView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const PortfolioPage(
+    return PortfolioPage(
       child: Column(
         children: [
-          _HeroSection(),
-          _ContactSection(),
-          _AvailabilitySection(),
-          _CallToActionSection(),
+          const _HeroSection(),
+          const _ContactSection(),
+          _ContactFormSection(controller: controller),
+          const _AvailabilitySection(),
+          const _CallToActionSection(),
         ],
+      ),
+    );
+  }
+}
+
+class _ContactFormSection extends StatelessWidget {
+  final ContactController controller;
+
+  const _ContactFormSection({required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    return PageSection(
+      child: AppCard(
+        padding: const EdgeInsets.all(AppSpacing.xxl),
+        child: Form(
+          key: controller.formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Tell Me About Your Project',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              Wrap(
+                spacing: AppSpacing.lg,
+                runSpacing: AppSpacing.lg,
+                children: [
+                  SizedBox(
+                    width: 360,
+                    child: TextFormField(
+                      controller: controller.nameController,
+                      validator: controller.validateName,
+                      decoration: const InputDecoration(labelText: 'Name'),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 360,
+                    child: TextFormField(
+                      controller: controller.emailController,
+                      validator: controller.validateEmail,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: const InputDecoration(labelText: 'Email'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              TextFormField(
+                controller: controller.subjectController,
+                validator: controller.validateRequired,
+                decoration: const InputDecoration(labelText: 'Subject'),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              TextFormField(
+                controller: controller.messageController,
+                validator: controller.validateRequired,
+                minLines: 5,
+                maxLines: 8,
+                decoration: const InputDecoration(labelText: 'Message'),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              Obx(
+                () => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppButton(
+                      label: controller.isSubmitting
+                          ? 'Preparing Email...'
+                          : 'Send Message',
+                      icon: Icons.send_rounded,
+                      onPressed: controller.isSubmitting
+                          ? null
+                          : controller.submit,
+                    ),
+                    if (controller.feedbackMessage.value.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      Text(
+                        controller.feedbackMessage.value,
+                        style: const TextStyle(color: AppColors.textSecondary),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -61,30 +154,36 @@ class _ContactSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const PageSection(
+    return PageSection(
       child: Wrap(
         spacing: AppSpacing.lg,
         runSpacing: AppSpacing.lg,
         children: [
           _ContactCard(
             title: 'Email',
-            value: 'kingmalprax@gmail.com',
+            value: AppLinks.email,
             button: 'Send Email',
+            onPressed: () =>
+                UrlLauncherService.openEmail(email: AppLinks.email),
           ),
           _ContactCard(
             title: 'GitHub',
             value: 'github.com/malprax',
             button: 'Visit GitHub',
+            onPressed: () => UrlLauncherService.openGitHub(AppLinks.github),
           ),
           _ContactCard(
             title: 'LinkedIn',
             value: 'linkedin.com/in/aulia-sabril-7887a2337',
             button: 'Open LinkedIn',
+            onPressed: () => UrlLauncherService.openLinkedIn(AppLinks.linkedin),
           ),
           _ContactCard(
             title: 'Google Scholar',
             value: 'Research publications & citations',
             button: 'View Publications',
+            onPressed: () =>
+                UrlLauncherService.openWebsite(AppLinks.googleScholar),
           ),
         ],
       ),
@@ -161,7 +260,13 @@ class _CallToActionSection extends StatelessWidget {
               runSpacing: AppSpacing.md,
               alignment: WrapAlignment.center,
               children: [
-                AppButton(label: 'Email Me', onPressed: () {}),
+                AppButton(
+                  label: 'Email Me',
+                  onPressed: () => UrlLauncherService.openEmail(
+                    email: AppLinks.email,
+                    subject: 'Project inquiry',
+                  ),
+                ),
                 AppButton(
                   label: 'Schedule Meeting',
                   variant: AppButtonVariant.secondary,
@@ -180,11 +285,13 @@ class _ContactCard extends StatelessWidget {
   final String title;
   final String value;
   final String button;
+  final VoidCallback onPressed;
 
   const _ContactCard({
     required this.title,
     required this.value,
     required this.button,
+    required this.onPressed,
   });
 
   @override
@@ -202,7 +309,7 @@ class _ContactCard extends StatelessWidget {
             AppButton(
               label: button,
               variant: AppButtonVariant.secondary,
-              onPressed: () {},
+              onPressed: onPressed,
             ),
           ],
         ),

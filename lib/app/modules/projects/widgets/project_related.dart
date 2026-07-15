@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../data/models/project_model.dart';
 import '../../../core/services/project_catalog_service.dart';
 import '../../../core/services/project_asset_service.dart';
+import '../../../core/services/analytics_service.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/layouts/page_section.dart';
 import '../../../shared/widgets/app_card.dart';
@@ -125,6 +126,12 @@ class _RelatedProjectCardState extends State<_RelatedProjectCard> {
     _isNavigating = true;
 
     final targetRoute = AppRoutes.projectDetailFor(widget.project.slug);
+
+    if (Get.isRegistered<AnalyticsService>()) {
+      Get.find<AnalyticsService>().track('related_project_opened', {
+        'slug': widget.project.slug,
+      });
+    }
 
     if (Get.isRegistered<ProjectDetailController>()) {
       await Get.delete<ProjectDetailController>(force: true);

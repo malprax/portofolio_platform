@@ -11,6 +11,7 @@ class ProjectFilter extends StatelessWidget {
   final String selectedCategory;
   final List<String> categories;
   final ValueChanged<String> onSearchChanged;
+  final ValueChanged<String>? onSearchSubmitted;
   final ValueChanged<String> onCategoryChanged;
   final VoidCallback? onClear;
 
@@ -21,6 +22,7 @@ class ProjectFilter extends StatelessWidget {
     required this.selectedCategory,
     required this.categories,
     required this.onSearchChanged,
+    this.onSearchSubmitted,
     required this.onCategoryChanged,
     this.onClear,
   });
@@ -37,6 +39,7 @@ class ProjectFilter extends StatelessWidget {
         TextField(
           controller: searchController,
           onChanged: onSearchChanged,
+          onSubmitted: onSearchSubmitted,
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(
             hintText: 'Search projects...',
@@ -110,28 +113,37 @@ class _CategoryChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!selected) {
-      return AppChip(label: label, onTap: onTap);
+      return Semantics(
+        button: true,
+        label: 'Filter by $label',
+        child: AppChip(label: label, onTap: onTap),
+      );
     }
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.pill),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm,
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.primary.withValues(alpha: .16),
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          border: Border.all(color: AppColors.primary),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            color: AppColors.primary,
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
+    return Semantics(
+      button: true,
+      selected: true,
+      label: 'Filter by $label',
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.sm,
+          ),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: .16),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+            border: Border.all(color: AppColors.primary),
+          ),
+          child: Text(
+            label,
+            style: const TextStyle(
+              color: AppColors.primary,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ),

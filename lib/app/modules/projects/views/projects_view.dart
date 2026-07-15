@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../core/services/url_launcher_service.dart';
 import '../../../core/services/project_catalog_service.dart';
+import '../../../core/services/analytics_service.dart';
 import '../../../data/models/project_model.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/layouts/page_section.dart';
@@ -68,6 +69,7 @@ class _ProjectsViewState extends State<ProjectsView> {
     setState(() {
       selectedCategory = category;
     });
+    _track('category_filter_selected', {'category': category});
   }
 
   void _clearFilters() {
@@ -86,6 +88,7 @@ class _ProjectsViewState extends State<ProjectsView> {
       await Get.delete<ProjectDetailController>(force: true);
     }
 
+    _track('project_opened', {'slug': project.slug});
     Get.toNamed(route);
   }
 
@@ -97,6 +100,11 @@ class _ProjectsViewState extends State<ProjectsView> {
     }
 
     final opened = await UrlLauncherService.openGitHub(url);
+    _track('external_link_clicked', {
+      'kind': 'source',
+      'slug': project.slug,
+      'result': opened.toString(),
+    });
 
     if (!opened && mounted) {
       _showMessage('Source code could not be opened.');
@@ -111,6 +119,11 @@ class _ProjectsViewState extends State<ProjectsView> {
     }
 
     final opened = await UrlLauncherService.openDemo(url);
+    _track('external_link_clicked', {
+      'kind': 'demo',
+      'slug': project.slug,
+      'result': opened.toString(),
+    });
 
     if (!opened && mounted) {
       _showMessage('Live demo could not be opened.');
@@ -123,6 +136,12 @@ class _ProjectsViewState extends State<ProjectsView> {
       ..showSnackBar(
         SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
       );
+  }
+
+  void _track(String name, [Map<String, String> parameters = const {}]) {
+    if (Get.isRegistered<AnalyticsService>()) {
+      Get.find<AnalyticsService>().track(name, parameters);
+    }
   }
 
   @override
@@ -194,6 +213,17 @@ class _ProjectsContent extends StatelessWidget {
         bottom: AppSpacing.section,
       ),
       child: Obx(() {
+        if (controller.isLoading.value) {
+          return const _ProjectsLoadingState();
+        }
+
+        if (controller.errorMessage.value.isNotEmpty) {
+          return _ProjectsErrorState(
+            message: controller.errorMessage.value,
+            onRetry: controller.loadProjects,
+          );
+        }
+
         final projects = controller.projects.toList();
 
         if (projects.isEmpty) {
@@ -212,6 +242,14 @@ class _ProjectsContent extends StatelessWidget {
               selectedCategory: selectedCategory,
               categories: categories,
               onSearchChanged: onSearchChanged,
+              onSearchSubmitted: (value) {
+                if (value.trim().isNotEmpty &&
+                    Get.isRegistered<AnalyticsService>()) {
+                  Get.find<AnalyticsService>().track('search_submitted', {
+                    'query': value.trim(),
+                  });
+                }
+              },
               onCategoryChanged: onCategoryChanged,
               onClear: onClearFilters,
             ),
@@ -232,6 +270,51 @@ class _ProjectsContent extends StatelessWidget {
           ],
         );
       }),
+    );
+  }
+}
+
+class _ProjectsLoadingState extends StatelessWidget {
+  const _ProjectsLoadingState();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox(
+      height: 360,
+      child: Center(child: CircularProgressIndicator()),
+    );
+  }
+}
+
+class _ProjectsErrorState extends StatelessWidget {
+  final String message;
+  final VoidCallback onRetry;
+
+  const _ProjectsErrorState({required this.message, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          children: [
+            const Icon(
+              Icons.error_outline_rounded,
+              size: 52,
+              color: AppColors.error,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text(message, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: AppSpacing.xl),
+            AppButton(
+              label: 'Try Again',
+              icon: Icons.refresh_rounded,
+              onPressed: onRetry,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

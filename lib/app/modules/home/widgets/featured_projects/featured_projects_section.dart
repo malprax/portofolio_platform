@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../../data/models/project_model.dart';
 import '../../../../core/services/project_asset_service.dart';
+import '../../../../core/services/analytics_service.dart';
 import '../../../../routes/app_routes.dart';
 import '../../../../shared/layouts/page_section.dart';
 import '../../../../shared/widgets/app_button.dart';
@@ -120,6 +121,11 @@ class _FeaturedProjectCardState extends State<_FeaturedProjectCard> {
   void _openProject() {
     final route = AppRoutes.projectDetailFor(widget.project.slug);
 
+    if (Get.isRegistered<AnalyticsService>()) {
+      Get.find<AnalyticsService>().track('featured_project_opened', {
+        'slug': widget.project.slug,
+      });
+    }
     Get.toNamed(route);
   }
 

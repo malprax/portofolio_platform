@@ -52,14 +52,17 @@ void main() {
       for (final project in projects) {
         expect(
           ProjectAssetService.thumbnail(project),
-          'assets/projects/${project.slug}/thumbnail.png',
+          'assets/projects/${project.slug}/thumbnail.webp',
         );
         expect(
           ProjectAssetService.hero(project),
-          'assets/projects/${project.slug}/hero.png',
+          'assets/projects/${project.slug}/hero.webp',
         );
         expect(ProjectAssetService.gallery(project), hasLength(3));
-        expect(ProjectAssetService.architecture(project), isEmpty);
+        expect(
+          ProjectAssetService.architecture(project),
+          'assets/projects/${project.slug}/architecture.webp',
+        );
       }
     },
   );

@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 
 import '../../../data/models/project_model.dart';
 import '../../../data/repositories/project_repository.dart';
+import '../../../core/services/project_asset_service.dart';
+import '../../../core/services/seo_service.dart';
 
 class ProjectDetailController extends GetxController {
   final ProjectRepository repository;
@@ -54,6 +56,16 @@ class ProjectDetailController extends GetxController {
       }
 
       project.value = selectedProject;
+      if (Get.isRegistered<SeoService>()) {
+        Get.find<SeoService>().updateForProject(
+          slug: selectedProject.slug,
+          title: selectedProject.title,
+          description: selectedProject.shortDescription.isNotEmpty
+              ? selectedProject.shortDescription
+              : selectedProject.description,
+          imagePath: ProjectAssetService.hero(selectedProject),
+        );
+      }
     } catch (_) {
       errorMessage.value = 'Failed to load project.';
       project.value = null;

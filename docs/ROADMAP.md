@@ -1,279 +1,36 @@
 # Portfolio Platform Roadmap
 
-Version: 1.0
+## Phase 1 — Foundation and UI ✅
 
----
+Flutter foundation, routing, responsive design system, navigation, Home, About, Projects, and Contact presentation.
 
-# Vision
+## Phase 2 — Project Detail ✅
 
-Membangun platform portofolio profesional yang tidak hanya menampilkan hasil pekerjaan, tetapi juga menjadi pusat identitas digital seorang developer, peneliti, dosen, maupun software house.
+Slug-based project details, overview, gallery, technology and architecture presentation, statistics, timeline, related projects, and navigation.
 
-Portfolio Platform merupakan showcase resmi ekosistem Malprax.
+## Phase 3 — Dynamic Project Data ✅
 
----
+JSON provider/repository flow, five real projects, dynamic categories, nine-field search, featured/related selection, and data-driven WebP assets with fallbacks.
 
-# Mission
+## Phase 4 — Production Readiness ✅
 
-- Menampilkan seluruh project secara profesional.
-- Menampilkan teknologi yang dikuasai.
-- Menampilkan pengalaman kerja.
-- Menampilkan publikasi ilmiah.
-- Menampilkan HAKI.
-- Menampilkan layanan software development.
-- Menjadi landing page seluruh produk Malprax.
+Completed account-independent scope:
 
----
+- centralized public site/contact configuration;
+- static and runtime route SEO, OpenGraph, Twitter cards, canonical URL, robots, sitemap, favicon, manifest, and theme color;
+- testable, disabled-by-default analytics boundary with failure isolation and required interaction events;
+- validated contact form with duplicate prevention, loading/success/recoverable error states, and honest email fallback;
+- loading, empty, not-found, error, and retry states for project surfaces;
+- WebP project assets, responsive visual QA, keyboard focus, semantics, labels, and image fallbacks;
+- unit/widget/integration coverage and production documentation.
 
-# Phase 1
-## MVP
+External activation remaining (does not invalidate Phase 4 implementation):
 
-### Home
+- confirm the production domain and regenerate static canonical/robots/sitemap values if it differs from `https://malprax.com`;
+- choose and implement an `AnalyticsAdapter`, then enable analytics;
+- optionally choose a form backend and implement `ContactEndpointAdapter`;
+- supply real phone/WhatsApp values only when they should be public.
 
-- Hero Section
-- Introduction
-- CTA
-- Social Links
+## Phase 5 — Deployment and Custom Domain ⬜
 
-Status
-
-✅ Done
-
----
-
-### Projects
-
-- Project List
-- Detail Page
-- Technology Stack
-- Screenshot
-
-Status
-
-🟡 In Progress
-
----
-
-### About
-
-- Biography
-- Experience
-- Education
-
-Status
-
-🟡 In Progress
-
----
-
-### Contact
-
-- Contact Form
-- WhatsApp Button
-- Email
-
-Status
-
-🟡 In Progress
-
----
-
-# Phase 2
-
-## Blog
-
-Features
-
-- Categories
-- Markdown Support
-- Search
-- Tags
-
-Priority
-
-Medium
-
----
-
-## Research
-
-Features
-
-- Journal
-- Conference
-- Citation
-- DOI
-- PDF
-
-Priority
-
-High
-
----
-
-## Publications
-
-Features
-
-- Scopus
-- Sinta
-- Google Scholar
-
-Priority
-
-High
-
----
-
-## HAKI
-
-Features
-
-- Certificate
-- Year
-- Description
-
-Priority
-
-High
-
----
-
-# Phase 3
-
-## Client Dashboard
-
-Features
-
-- Login
-- Project Progress
-- Invoice
-- Contract
-
-Priority
-
-Medium
-
----
-
-## Admin Dashboard
-
-Features
-
-- CRUD Project
-- CRUD Blog
-- CRUD Experience
-- CRUD Research
-
-Priority
-
-High
-
----
-
-## Analytics
-
-Features
-
-- Visitor
-- Popular Project
-- Click Rate
-
-Priority
-
-Medium
-
----
-
-# Phase 4
-
-## AI Integration
-
-Features
-
-- AI Portfolio Assistant
-- AI Resume Generator
-- AI Proposal Generator
-- AI Cover Letter
-- AI FAQ
-
-Priority
-
-High
-
----
-
-## CMS
-
-Features
-
-- Dynamic Content
-- Media Library
-- Rich Editor
-
-Priority
-
-High
-
----
-
-# Phase 5
-
-## SaaS Version
-
-Target
-
-Portfolio Platform menjadi produk white-label.
-
-Customer dapat membuat portfolio sendiri hanya dalam beberapa menit.
-
-Modules
-
-- Authentication
-- Theme
-- Portfolio
-- Blog
-- Resume
-- Domain
-- SEO
-
-Priority
-
-High
-
----
-
-# Long Term Vision
-
-Portfolio Platform akan menjadi salah satu produk inti Malprax bersama:
-
-- Kavela
-- HaramainOS
-- VeriPalm Carbon
-- LamTech Accreditation Platform
-- EduSiteOS
-- MinaraOS
-
-Semua produk akan saling terhubung dalam satu ekosistem.
-
----
-
-# Success Indicator
-
-Version 1
-
-- Responsive
-- Fast
-- Clean UI
-- SEO Friendly
-
-Version 2
-
-- CMS
-- AI
-- Analytics
-
-Version 3
-
-- Multi Tenant
-- White Label
-- SaaS
+Choose hosting, confirm the custom domain, configure HTTPS/DNS and SPA rewrites, connect production provider credentials outside source control, run the release checklist, deploy, and validate live SEO/social previews and analytics delivery.

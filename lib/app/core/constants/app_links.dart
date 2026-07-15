@@ -1,3 +1,5 @@
+import '../config/site_config.dart';
+
 class AppLinks {
   AppLinks._();
 
@@ -7,11 +9,11 @@ class AppLinks {
 
   static const fullName = 'Aulia Sabril';
 
-  static const email = 'your@email.com';
+  static const email = SiteConfig.email;
 
-  static const phone = '+628xxxxxxxxxx';
+  static const phone = SiteConfig.phone;
 
-  static const whatsapp = '+628xxxxxxxxxx';
+  static const whatsapp = SiteConfig.whatsapp;
 
   static const location = 'Makassar, Indonesia';
 
@@ -19,7 +21,7 @@ class AppLinks {
   // WEBSITE
   // ==========================================================
 
-  static const website = 'https://yourwebsite.com';
+  static const website = SiteConfig.baseUrl;
 
   static const portfolio = website;
 
@@ -29,19 +31,11 @@ class AppLinks {
   // SOCIAL
   // ==========================================================
 
-  static const github = 'https://github.com/malprax';
+  static const github = SiteConfig.github;
 
-  static const linkedin = 'https://www.linkedin.com/in/auliasabril';
+  static const linkedin = SiteConfig.linkedin;
 
-  static const x = 'https://x.com/username';
-
-  static const instagram = 'https://instagram.com/username';
-
-  static const youtube = 'https://youtube.com/@username';
-
-  static const facebook = 'https://facebook.com/username';
-
-  static const medium = 'https://medium.com/@username';
+  static const googleScholar = SiteConfig.googleScholar;
 
   // ==========================================================
   // DOCUMENTS
@@ -55,9 +49,9 @@ class AppLinks {
   // COMPANY
   // ==========================================================
 
-  static const company = 'Malprax';
+  static const company = SiteConfig.companyName;
 
-  static const companyWebsite = 'https://malprax.com';
+  static const companyWebsite = SiteConfig.companyWebsite;
 
   // ==========================================================
   // CONTACT URI

@@ -9,6 +9,8 @@ class ProjectsController extends GetxController {
   ProjectsController({required this.repository});
 
   final projects = <ProjectModel>[].obs;
+  final isLoading = true.obs;
+  final errorMessage = ''.obs;
 
   @override
   void onInit() {
@@ -17,6 +19,15 @@ class ProjectsController extends GetxController {
   }
 
   Future<void> loadProjects() async {
-    projects.value = await repository.getProjects();
+    try {
+      isLoading.value = true;
+      errorMessage.value = '';
+      projects.value = await repository.getProjects();
+    } catch (_) {
+      projects.clear();
+      errorMessage.value = 'Failed to load projects.';
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

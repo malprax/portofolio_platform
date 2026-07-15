@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$PROJECT_ROOT" || exit 1
 
@@ -82,6 +84,8 @@ fi
 
 cp "$ICON_192" "$MASKABLE_192"
 cp "$ICON_512" "$MASKABLE_512"
+
+# The source keeps the complete circular mark inside the maskable safe zone.
 
 echo
 echo "Generated files:"
