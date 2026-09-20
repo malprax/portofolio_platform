@@ -1,12 +1,8 @@
-abstract class AppRoutes {
-  static const home = '/';
-  static const projects = '/projects';
-  static const projectDetail = '/projects/:slug';
-  static const about = '/about';
-  static const contact = '/contact';
-  static const logoExport = '/logo';
-
-  static String projectDetailFor(String slug) {
-    return projectDetail.replaceFirst(':slug', slug.trim());
-  }
+abstract class Routes {
+  static const LANDING = '/';
+  static const PORTFOLIO_CRUD = '/portfolio-crud';
+  static const PDDIKTI_SYNC = '/pddikti-sync';
+  static const CV_GENERATOR = '/cv-generator';
+  static const PAYMENT = '/payment';
+  static const ACCREDITATION_B2B = '/accreditation-b2b';
 }
