@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bukti Pembayaran Portofolio Dosen Pro</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #090e1a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 30px 15px;
+    }
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .header {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      padding: 28px 24px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .body {
+      padding: 24px;
+    }
+    .greeting {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .invoice-card {
+      background-color: #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #334155;
+      font-size: 13px;
+    }
+    .row:last-child {
+      border-bottom: none;
+    }
+    .row.total {
+      font-size: 16px;
+      font-weight: bold;
+      color: #38bdf8;
+      padding-top: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background-color: #10b981;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .cta-button {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #38bdf8;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 14px 0;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 20px;
+      box-sizing: border-box;
+    }
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 11px;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>PEMBAYARAN DIVERIFIKASI</h1>
+      <p>Portofolio Dosen Platform • Zero-Fee QRIS Engine</p>
+    </div>
+    
+    <div class="body">
+      <p class="greeting">
+        Yth. <strong>{{LECTURER_NAME}}</strong> (NIDN: {{NIDN}}),<br>
+        Terima kasih! Pembayaran Anda telah kami terima dan diverifikasi secara otomatis oleh sistem. Status portofolio Anda kini aktif sebagai akun <strong>PRO</strong>.
+      </p>
+
+      <div class="invoice-card">
+        <div class="row">
+          <span style="color: #94a3b8;">Nomor Invoice</span>
+          <strong>{{INVOICE_NUMBER}}</strong>
+        </div>
+        <div class="row">
+          <span style="color: #94a3b8;">Paket Lisensi</span>
+          <span>{{TIER_NAME}}</span>
+        </div>
+        <div class="row">
+          <span style="color: #94a3b8;">Biaya Pokok</span>
+          <span>Rp {{BASE_AMOUNT}}</span>
+        </div>
+        <div class="row">
+          <span style="color: #94a3b8;">Kode Unik</span>
+          <span>+ Rp {{UNIQUE_CODE}}</span>
+        </div>
+        <div class="row">
+          <span style="color: #94a3b8;">Status Pembayaran</span>
+          <span class="badge">LUNAS / SETTLED</span>
+        </div>
+        <div class="row">
+          <span style="color: #94a3b8;">Tanggal Pelunasan</span>
+          <span>{{SETTLED_DATE}}</span>
+        </div>
+        <div class="row total">
+          <span>Total Dibayar</span>
+          <span>Rp {{TOTAL_AMOUNT}}</span>
+        </div>
+      </div>
+
+      <p style="font-size: 13px; color: #94a3b8; line-height: 1.5;">
+        Fitur Ekspor CV ATS & Serdos PDF Resmi tanpa watermark serta fitur agregasi data Borang Akreditasi Prodi kini sudah dapat Anda akses secara penuh.
+      </p>
+
+      <a href="{{PORTFOLIO_URL}}" class="cta-button">
+        Buka Dashboard Portofolio Saya &rarr;
+      </a>
+    </div>
+
+    <div class="footer">
+      Email ini dikirimkan secara otomatis sebagai tanda terima sah pembayaran elektronik.<br>
+      &copy; 2026 Platform Portofolio Dosen Indonesia. Hak Cipta Dilindungi.
+    </div>
+  </div>
+</body>
+</html>

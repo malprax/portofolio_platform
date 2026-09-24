@@ -18,25 +18,35 @@ import '../widgets/project_filter.dart';
 import '../widgets/project_grid.dart';
 import '../widgets/project_header.dart';
 
-class ProjectsView extends StatefulWidget {
+class ProjectsView extends GetView<ProjectsController> {
   const ProjectsView({super.key});
 
   @override
-  State<ProjectsView> createState() => _ProjectsViewState();
+  Widget build(BuildContext context) {
+    return _ProjectsViewStatefulBody(controller: controller);
+  }
 }
 
-class _ProjectsViewState extends State<ProjectsView> {
-  late final ProjectsController controller;
+class _ProjectsViewStatefulBody extends StatefulWidget {
+  final ProjectsController controller;
+
+  const _ProjectsViewStatefulBody({required this.controller});
+
+  @override
+  State<_ProjectsViewStatefulBody> createState() => _ProjectsViewStatefulBodyState();
+}
+
+class _ProjectsViewStatefulBodyState extends State<_ProjectsViewStatefulBody> {
   late final TextEditingController searchController;
 
   String searchQuery = '';
   String selectedCategory = 'All';
 
+  ProjectsController get controller => widget.controller;
+
   @override
   void initState() {
     super.initState();
-
-    controller = Get.find<ProjectsController>();
     searchController = TextEditingController();
   }
 

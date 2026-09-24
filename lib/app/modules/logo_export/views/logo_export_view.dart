@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../shared/widgets/app_logo.dart';
+import '../controllers/logo_export_controller.dart';
 
-class LogoExportView extends StatelessWidget {
+class LogoExportView extends GetView<LogoExportController> {
   const LogoExportView({super.key});
 
   @override

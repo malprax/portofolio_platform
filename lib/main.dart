@@ -4,12 +4,14 @@ import 'package:get/get.dart';
 import 'app/routes/app_pages.dart';
 import 'app/routes/app_routes.dart';
 import 'app/core/services/analytics_service.dart';
+import 'app/core/services/auth_service.dart';
 import 'app/core/services/seo_service.dart';
 import 'app/theme/app_theme.dart';
 
 void main() {
   Get.put(AnalyticsService(), permanent: true);
   Get.put(SeoService(), permanent: true);
+  Get.put(AuthService(), permanent: true);
   Get.find<SeoService>().updateForRoute(AppRoutes.home);
   runApp(const PortfolioApp());
 }
