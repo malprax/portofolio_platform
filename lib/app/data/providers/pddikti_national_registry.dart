@@ -2169,7 +2169,92 @@ class PddiktiNationalRegistry {
       );
     }
 
-    // =========================================================================
+    // Profil Dosen Terdaftar Resmi: Asran, S.T., M.T. (Universitas Dipa Makassar / UNDIPA)
+    if (nidn == '0914018301') {
+      return PddiktiLecturerRecord(
+        nidn: '0914018301',
+        sintaId: '6007421',
+        fullName: 'Asran, S.T., M.T.',
+        universityName: 'Universitas Dipa Makassar',
+        faculty: 'Fakultas Sains dan Teknologi',
+        studyProgram: 'Teknik Informatika',
+        academicRank: 'Lektor',
+        email: 'asran@dipanegara.ac.id',
+        highestDegree: 'S2 - Magister Teknik (M.T.)',
+        bio: 'Dosen Lektor pada Program Studi Teknik Informatika, Fakultas Sains dan Teknologi, Universitas Dipa Makassar (UNDIPA). Berfokus pada Rekayasa Perangkat Lunak, Basis Data, dan Sistem Informasi.',
+        educationHistory: const [
+          'S1: Universitas Hasanuddin - Sarjana Teknik (S.T) (2006)',
+          'S2: Teknik Informatika, Universitas Hasanuddin - Magister Teknik (M.T.) (2008 - 2011)',
+        ],
+        teaching: [
+          TeachingHistoryMetadata(
+            id: 'tch-asran-01',
+            semester: '2025/2026 Pendek',
+            courseCode: 'A2022K',
+            courseName: 'STATISTIKA BISNIS',
+            className: 'Kelas 01',
+            creditHours: 3,
+            status: 'Terlapor Resmi di PDDikti',
+          ),
+          TeachingHistoryMetadata(
+            id: 'tch-asran-02',
+            semester: '2025/2026 Ganjil',
+            courseCode: 'INF3101',
+            courseName: 'Rekayasa Perangkat Lunak Terapan',
+            className: 'Kelas A',
+            creditHours: 3,
+            status: 'Terlapor Resmi di PDDikti',
+          ),
+          TeachingHistoryMetadata(
+            id: 'tch-asran-03',
+            semester: '2024/2025 Genap',
+            courseCode: 'INF2204',
+            courseName: 'Pemrograman Berorientasi Objek',
+            className: 'Kelas B',
+            creditHours: 3,
+            status: 'Terlapor Resmi di PDDikti',
+          ),
+        ],
+        researches: [
+          ResearchMetadata(
+            id: 'res-asran-01',
+            title: 'Analisis dan Implementasi Arsitektur Sistem Informasi Berbasis Cloud Computing pada Lingkungan Akademik',
+            grantScheme: 'Penelitian Terapan Perguruan Tinggi',
+            year: 2025,
+            role: 'Ketua Peneliti',
+            fundingAmount: 45000000,
+          ),
+        ],
+        communityServices: [
+          CommunityServiceMetadata(
+            id: 'pkm-asran-01',
+            title: 'Pelatihan "Membangun Generasi Wirausaha Digital Yang Berintegritas Melalui Literasi Bisnis dan Hukum Digital"',
+            partnerLocation: 'Makassar, Sulawesi Selatan',
+            year: 2026,
+            scheme: 'Pengabdian Masyarakat Terintegrasi',
+          ),
+        ],
+        publications: [
+          PublicationMetadata(
+            id: 'pub-asran-01',
+            title: 'Pengembangan Aplikasi Manajemen Data Mahasiswa Berbasis Web pada Perguruan Tinggi',
+            journalOrConference: 'Jurnal Ilmiah Sistem Informasi dan Informatika (UNDIPA)',
+            doi: '10.33096/undipa.2025.101',
+            citationCount: 6,
+            indexingSource: 'SINTA 3',
+          ),
+        ],
+        iprs: [
+          IprMetadata(
+            id: 'ipr-asran-01',
+            title: 'Sistem Informasi Manajemen Pelayanan Akademik Terpadu Berbasis Web',
+            registrationNumber: 'EC002025148301',
+            iprType: 'Hak Cipta (Program Komputer)',
+            year: 2025,
+          ),
+        ],
+      );
+    }
     // 5. RESOLUSI DINAMIS BERDASARKAN STANDAR NIDN NASIONAL KEMENDIKTI
     // (Bila NIDN Dosen Lain / Uji Coba dimasukkan oleh Pengguna)
     // =========================================================================

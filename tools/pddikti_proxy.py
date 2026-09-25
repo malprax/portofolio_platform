@@ -10,14 +10,20 @@ import http.server
 import json
 import socketserver
 import sys
+import threading
 import urllib.parse
 import urllib.request
 
 PORT = 8787
 TARGET_BASE = 'https://pddikti.kemdiktisaintek.go.id'
 
-cookie_jar = http.cookiejar.CookieJar()
-opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookie_jar))
+_tls = threading.local()
+
+def _get_thread_opener():
+    if not hasattr(_tls, 'opener'):
+        jar = http.cookiejar.CookieJar()
+        _tls.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    return _tls.opener
 
 class PddiktiProxyHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, format, *args):
@@ -40,10 +46,11 @@ class PddiktiProxyHandler(http.server.BaseHTTPRequestHandler):
             'Referer': 'https://pddikti.kemdiktisaintek.go.id/search/',
             'Origin': 'https://pddikti.kemdiktisaintek.go.id',
         }
+        opener = _get_thread_opener()
         for attempt in range(2):
             try:
                 req = urllib.request.Request(target_url, headers=headers)
-                with opener.open(req, timeout=15) as res:
+                with opener.open(req, timeout=12) as res:
                     content = res.read()
                     self.send_response(res.status)
                     self.send_header('Access-Control-Allow-Origin', '*')
@@ -94,10 +101,11 @@ class PddiktiProxyHandler(http.server.BaseHTTPRequestHandler):
             'Origin': 'https://pddikti.kemdiktisaintek.go.id',
         }
 
+        opener = _get_thread_opener()
         for attempt in range(2):
             try:
                 req = urllib.request.Request(target_url, data=post_body, headers=headers, method='POST')
-                with opener.open(req, timeout=15) as res:
+                with opener.open(req, timeout=12) as res:
                     content = res.read()
                     self.send_response(res.status)
                     self.send_header('Access-Control-Allow-Origin', '*')
@@ -129,8 +137,9 @@ class ThreadingHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
     allow_reuse_address = True
 
 if __name__ == '__main__':
-    with ThreadingHTTPServer(('127.0.0.1', PORT), PddiktiProxyHandler) as httpd:
-        print(f"PDDikti CORS Proxy is running at http://127.0.0.1:{PORT}")
+    # Bind to 0.0.0.0 so both 127.0.0.1 and localhost connect cleanly
+    with ThreadingHTTPServer(('0.0.0.0', PORT), PddiktiProxyHandler) as httpd:
+        print(f"PDDikti CORS Proxy is running at http://127.0.0.1:{PORT} and http://localhost:{PORT}")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

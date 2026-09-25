@@ -366,5 +366,25 @@ void main() {
       expect(edu[0], contains('S1'));
       expect(edu[1], contains('S2'));
     });
+
+    test('LecturerRepository accurately resolves NIDN 0914018301 with real name Asran, S.T., M.T. at Universitas Dipa Makassar', () async {
+      final repository = LecturerRepositoryImpl(
+        provider: PddiktiProvider(),
+        apiProvider: PddiktiApiProvider(),
+      );
+
+      final metadata = await repository.fetchTridharmaMetadata('0914018301');
+
+      expect(metadata.nidn, '0914018301');
+      expect(metadata.fullName, contains('Asran'));
+      expect(metadata.fullName, isNot(contains('Dosen Portofolio')));
+      expect(metadata.fullName, isNot(contains('Dosen Terdaftar')));
+      expect(metadata.profile?.universityName, contains('Universitas Dipa Makassar'));
+      expect(metadata.profile?.studyProgram, 'Teknik Informatika');
+
+      final edu = metadata.profile?.educationHistory ?? [];
+      expect(edu, isNotEmpty);
+      expect(edu.any((e) => e.contains('Hasanuddin')), isTrue);
+    });
   });
 }

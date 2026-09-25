@@ -78,12 +78,25 @@ class PddiktiSyncController extends GetxController {
       // Sinkronisasi data identitas ke AuthService jika terdaftar
       if (Get.isRegistered<AuthService>()) {
         final current = AuthService.to.currentLecturer.value;
+        final pProfile = validated.profile;
         AuthService.to.updateProfile(
           current.copyWith(
             fullName: (validated.fullName.isNotEmpty && !validated.fullName.contains('Dosen Portofolio'))
                 ? validated.fullName
                 : current.fullName,
             nidn: nidn,
+            universityName: (pProfile != null && pProfile.universityName.isNotEmpty && !pProfile.universityName.contains('Portofolio'))
+                ? pProfile.universityName
+                : current.universityName,
+            faculty: (pProfile != null && pProfile.faculty.isNotEmpty)
+                ? pProfile.faculty
+                : current.faculty,
+            studyProgram: (pProfile != null && pProfile.studyProgram.isNotEmpty)
+                ? pProfile.studyProgram
+                : current.studyProgram,
+            academicRank: (pProfile != null && pProfile.academicRank.isNotEmpty)
+                ? pProfile.academicRank
+                : current.academicRank,
           ),
         );
       }

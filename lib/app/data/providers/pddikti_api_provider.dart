@@ -8,10 +8,12 @@ import 'pddikti_validator.dart';
 
 class PddiktiApiProvider extends GetConnect {
   static const String proxyBaseUrl = 'http://127.0.0.1:8787/api';
+  static const String proxyLocalhostUrl = 'http://localhost:8787/api';
   static const String officialBaseUrl = 'https://pddikti.kemdiktisaintek.go.id/api';
 
-  static List<String> get _candidateBases =>
-      kIsWeb ? const [proxyBaseUrl] : const [proxyBaseUrl, officialBaseUrl];
+  static List<String> get _candidateBases => kIsWeb
+      ? const [proxyBaseUrl, proxyLocalhostUrl]
+      : const [proxyBaseUrl, proxyLocalhostUrl, officialBaseUrl];
 
   static final Map<String, String?> _hashIdCache = {};
 
